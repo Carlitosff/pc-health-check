@@ -69,6 +69,8 @@ El trabajo pesado tiene que estar terminado hacia las 07:00.
 
 > **AVISO 28/11 (motor v39):** `V['sfx']` = efectos sintetizados programados ('bell', 'tick', 'bubble', 'click'; offset 'eX' = X s tras la voz del segmento) y `core.sfx_times` para sincronizar el dibujo: en retos donde se cuenta o se oye algo, que SUENE. `v3d/bloques.js`: `goldfish()`, `fishbowl()`. Escenas nuevas: `v3d/pez.js`, `v3d/dia48.js`. Black Friday (27/11, gancho de texto con cifras y porcentajes) se hundió a 138 con 47 % de view rate: en retos, gancho CORTO (≤7 palabras) + imagen, nunca un enunciado largo que haya que leer. Pasa `check_voice` del 2D antes de lanzar el render (hoy se rehízo el 3602).
 
+> **AVISO 29/11 (motor v40):** `core.hook_lint(V)` avisa (y escribe en /tmp/hook_lint.log) si el gancho tiene >7 palabras en el rótulo, >2 cifras o '%', o la pregunta hablada llega tras >16 palabras: si sale el aviso, reescribe el gancho antes del render. `v3d/bloques.js`: `ears(o)` + `o.setEars(k)` (orejas en cualquier personaje; de frente casi no se ven: plano 3/4 y cabeza girada hacia la cámara), `nieto()` (personaje nº 8) y `dryGlobe()` (mares que se secan). Escenas nuevas: `v3d/orejas.js` y `v3d/oceanos.js` (DIORAMA EN CORTE: para enseñar cambios de nivel —mar que se vacía, agua que sube— un corte tipo acuario se lee mucho mejor que un paisaje abierto, que salía como 'tierra marrón'). Los botones de voto (`vote`, y≈1770 en 2D) tapan cualquier pill del gancho por debajo de y≈1700: pon las pills del frame 0 por encima de y=1450. 28/11: los dos 3D de tarde (1.330–1.341) empataron con los 2D y se llevaron los 3 envíos: vigilar si se repite antes de mantener la recomendación de bajar el 3D.
+
 ## 0. Preparar el entorno (sesión nueva)
 
 ```bash

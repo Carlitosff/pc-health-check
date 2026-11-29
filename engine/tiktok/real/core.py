@@ -871,8 +871,37 @@ def _shrink(mp4, limit=45e6):
     os.remove(src)
 
 
+def hook_lint(V):
+    """v40 (29/11): CONTROL DEL GANCHO. Black Friday (27/11, gancho de 2 líneas con cifras y %) se hundió a 143 vistas y 46 % de view rate
+    frente a 1.300–1.600 de los ganchos cortos con imagen. Avisa (y lo apunta en /tmp/hook_lint.log) si el rótulo del gancho pasa de 7 palabras,
+    si lleva más de 2 cifras o '%', o si la frase hablada del gancho tarda en llegar a la pregunta (>16 palabras antes del '?')."""
+    import re as _re
+    h = [sg for sg in V["segs"] if sg["id"] == "h"]
+    if not h:
+        return []
+    cap = _re.sub(r"[*|]", " ", h[0].get("cap", "")); say = h[0].get("say", "")
+    words = [w for w in cap.split() if _re.search(r"\w", w)]
+    out = []
+    if len(words) > 7:
+        out.append(f"rótulo del gancho de {len(words)} palabras (>7)")
+    if len(_re.findall(r"\d+", cap)) > 2 or "%" in cap:
+        out.append("rótulo del gancho con más de 2 cifras o '%'")
+    q = say.split("?")[0] if "?" in say else say
+    if len(q.split()) > 16:
+        out.append(f"la pregunta hablada llega tras {len(q.split())} palabras (>16)")
+    if out:
+        msg = f"AVISO GANCHO {V['slug']}: " + "; ".join(out)
+        print(msg, flush=True)
+        try:
+            open("/tmp/hook_lint.log", "a").write(msg + "\n")
+        except OSError:
+            pass
+    return out
+
+
 def run(V, scene, outdir, preview=None, extra_audio=None):
     P = plan(V)
+    hook_lint(V)
     draw_frame = make_frame(V, P, scene)
     print(f"{V['slug']}: {P['total']:.1f}s, {len(P['segs'])} segmentos")
     if preview:

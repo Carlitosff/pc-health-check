@@ -315,3 +315,19 @@ export function fishbowl(R=2.4){const g=new THREE.Group();
  const R2=mk(77);for(let i=0;i<46;i++){const a=R2()*6.28,rr=R2()*R*.72;const s=box(.26,.18,.26,[0xd8c49a,0x8a7a64,0xf2e8d0,0x5a8ab8][i%4],.06);s.position.set(Math.cos(a)*rr,R*.94-R*.84+.05+R2()*.12,Math.sin(a)*rr);g.add(s)}
  const pl=new THREE.Group();for(let i=0;i<6;i++){const l=box(.16,.55,.1,0x3fae52,.04);l.position.set(Math.sin(i)*.08,.3+i*.42,0);l.rotation.z=Math.sin(i*1.7)*.3;pl.add(l)}pl.position.set(-R*.45,R*.94-R*.84,-R*.3);g.add(pl);g.userData.plant=pl;
  return{g,glass,water,R,cy:R*.94}}
+
+// --- v40 (29/11): OREJAS para cualquier rig (o.setEars(k): k=1 normal, 1,2 = 20 % más largas, crecen hacia el lóbulo) y NIETO (niño, personaje nº 8)
+export function ears(o,skin=0xd9a06a,{rim=0xc98c58}={}){const E=[-1,1].map(sx=>{const g=new THREE.Group();g.position.set(sx*.79,.2,0);const inner=new THREE.Group();inner.position.y=-.0;g.add(inner);
+ const lobe=box(.16,.66,.44,skin,.07);lobe.position.y=-.3;const helix=box(.1,.5,.32,rim,.05);helix.position.set(sx*.06,-.26,.03);const low=box(.15,.22,.3,skin,.06);low.position.set(0,-.66,.04);inner.add(lobe,helix,low);o.head.add(g);g.userData.inner=inner;return g});
+ o.ears=E;o.setEars=k=>E.forEach(g=>g.scale.set(1+(k-1)*.5,k,1+(k-1)*.6));return o}
+export function nieto(){const o=rig({skin:0xf0cba8,body:0x34b56a,legC:0x2a4a8a,shoe:0x20161c});const hair=box(1.56,.34,1.36,0x5a3418,.08);hair.position.y=.6;o.head.add(hair);const fr=box(1.56,.2,.2,0x5a3418,.04);fr.position.set(0,.46,.62);o.head.add(fr);const star=box(.4,.4,.05,0xffd23a,.02);star.position.set(.3,1.75,.49);star.rotation.z=.6;o.g.add(star);ears(o,0xf0cba8,{rim:0xd99a7a});o.g.scale.setScalar(.72);return o}
+// v40 (29/11): globo de cubos que se SECA: g=dryGlobe(9000,10); g.setDry(k) (0 = mares azules, 1 = fondos marinos de roca y arena hundidos 0,5 u). g.oceanDirs = direcciones de celdas de mar.
+export function dryGlobe(n=9000,rad=10,{cube=.5,seed=0}={}){const grp=new THREE.Group();const noise=(x,y,z)=>Math.sin(x*3.1+1.3+seed)*Math.cos(y*3.7-.7)+Math.sin(y*2.9+z*4.3)*.8+Math.cos(z*3.3-x*2.7+2)*.7+Math.sin(x*6.7+z*5.1)*.3;
+ const im=new THREE.InstancedMesh(new THREE.BoxGeometry(cube,cube,cube),new THREE.MeshStandardMaterial({roughness:.6}),n);im.frustumCulled=false;grp.add(im);const O=new THREE.Object3D(),C=new THREE.Color(),SEA=[],dirs=[];
+ for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*Math.PI*(3-Math.sqrt(5));const x=Math.cos(a)*r,z=Math.sin(a)*r;const land=noise(x,y,z)>.55;const ice=Math.abs(y)>.92;const h=rad+(land?.22:0);
+  C.setHex(ice?0xeef6ff:land?(i%3?0x58a84a:0x4f9842):(i%2?0x1467c8:0x0c4fae));C.multiplyScalar(.92+((i*7)%5)*.03);im.setColorAt(i,C);O.position.set(x*h,y*h,z*h);O.lookAt(0,0,0);O.updateMatrix();im.setMatrixAt(i,O.matrix);
+  if(!land&&!ice){const deep=(noise(x*1.7,y*1.7,z*1.7)+2)/4;SEA.push([i,x,y,z,deep]);dirs.push(new THREE.Vector3(x,y,z))}}
+ const atm=glow(0x7fc8ff,rad*2.9,.35);grp.add(atm);
+ const W0=new THREE.Color(),W1=new THREE.Color(),D0=new THREE.Color(0xb89a6a),D1=new THREE.Color(0x6a5a4a);
+ const setDry=k=>{for(const [i,x,y,z,deep] of SEA){W0.setHex(i%2?0x1467c8:0x0c4fae);W1.copy(D0).lerp(D1,deep);W0.lerp(W1,k);im.setColorAt(i,W0);const h=rad-k*(.25+.5*deep);O.position.set(x*h,y*h,z*h);O.lookAt(0,0,0);O.updateMatrix();im.setMatrixAt(i,O.matrix)}im.instanceColor.needsUpdate=true;im.instanceMatrix.needsUpdate=true};
+ return{group:grp,im,setDry,oceanDirs:dirs,atm}}
