@@ -14,7 +14,8 @@ def _norm(t):
     return re.sub(r"[^\wáéíóúñü ]", " ", S.normalize(t.replace("x", " por ")).lower()).split()
 
 
-def check(segs, speed=1.1):
+def check(segs, speed=1.1, voice=None):
+    """v41: voice='supertonicR:6' etc. comprueba con la voz y el ritmo reales del vídeo (por defecto, la del motor)."""
     global _r
     import sherpa_onnx as so
     if _r is None:
@@ -25,7 +26,11 @@ def check(segs, speed=1.1):
         t = sg.get("say")
         if not t:
             continue
-        a, sr, _ = S.synth(t, speed=speed)
+        if voice:
+            sys.path.insert(0, "/home/claude/tiktok"); import voice as VO
+            a = VO._synth_cached(t, voice, speed).astype("float32"); sr = VO.VSR
+        else:
+            a, sr, _ = S.synth(t, speed=speed)
         s = _r.create_stream()
         s.accept_waveform(sr, a)
         _r.decode_stream(s)

@@ -20,6 +20,7 @@ HANDLE = "@videosparadormir2018"
 VOICES = {"nar": ("supertonic:4", 1.1), "q": ("supertonic:4", 1.14)}
 VOICES_ALEX = {"nar": ("kokoroN:em_alex", 1.08), "q": ("kokoroN:em_alex", 1.12)}  # v6-v7 (01/11-04/11), respaldo
 VOICES_SANTA = {"nar": ("kokoroP:em_santa", 1.0), "q": ("kokoroP:em_santa", 1.06)}  # v5 (31/10–01/11)
+VOICES_NEW = {"nar": ("supertonicR:5", 1.18), "q": ("supertonicR:5", 1.2)}  # v41 (30/11): candidata E (Supertonic 3 sid 5, voz masculina, ritmo reel) para el A/B de 5 días
 VOICES_PIPER = {"nar": ("piperS:es_ES-davefx-medium:0", 1.04), "q": ("piperS:es_ES-sharvard-medium:1", 1.02)}
 COUNT_DUR = 2.5
 GAP = 0.08
@@ -53,7 +54,7 @@ def plan(V):
             sg["a"], sg["b"] = a, b
             cur = b
             continue
-        vname, speed = VOICES[sg["who"]]
+        vname, speed = V.get("voices", VOICES)[sg["who"]]  # v41: V["voices"] = voz por vídeo (A/B de voz 30/11)
         aud = voice._synth_cached(sg["say"], vname, speed)
         d = len(aud) / voice.VSR
         warp = voice.speech_warp(aud)

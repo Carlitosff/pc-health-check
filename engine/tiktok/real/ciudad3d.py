@@ -1,5 +1,7 @@
 """LA CIUDAD DE LA COMUNIDAD en 3D (motor v14, 04/11). 1 seguidor = 1 ventana; Three.js dibuja la ciudad y el motor skia pone subtítulos, marca de agua, CTA y audio.
-Uso: python3 ciudad3d.py <antes> <ahora> <slug> [--voz-rapida] [--prev t1,t2,..]
+Uso: python3 ciudad3d.py <antes> <ahora> <slug> [--goal=10000] [--prev t1,t2,..]
+v41 (30/11, reto 10.000): la GEOMETRÍA de la ciudad sigue con capacidad 1.000 (CIUDAD_CAP; los planos están afinados para eso) y --goal solo cambia
+la meta que se enseña (barra y contador n/10.000). Si N baja, las ventanas se apagan en s1 (no hay foco de nuevas).
 Estado de ventanas de colores: engine/ciudad_state.json ({'special':[{'idx':..,'color':'#ff1f2e'}]}).
 Las líneas del guion del día van en real/ciudad_guion_<slug>.py si existe (define SEGS y opcional FRESH); si no, se usa el guion estándar."""
 import json, os, shutil, subprocess, sys, importlib.util
@@ -50,7 +52,7 @@ special = [dict(s, fresh=False, seq=0) for s in st["special"] if s["idx"] not in
 for i, s in enumerate(FRESH):
     special.append(dict(s, fresh=True, seq=i))
 FR = f"/home/claude/tiktok/v3d_frames/{SLUG}"
-job = dict(snowman=getattr(globals().get("g"), "SNOWMAN", None), snow=getattr(globals().get("g"), "SNOW", None), drones=getattr(globals().get("g"), "DRONES", None), sign=getattr(globals().get("g"), "SIGN", None), spot=getattr(globals().get("g"), "SPOT", None), noria=getattr(globals().get("g"), "NORIA", None), clock=getattr(globals().get("g"), "CLOCK", None), hito=getattr(globals().get("g"), "HITO", None), vote=getattr(globals().get("g"), "VOTE", False), old=OLD, n=N, goal=GOAL, tl={k: list(v) for k, v in P["tl"].items() if k in ("h", "s1", "s2", "s3", "cta")}, total=P["total"], mouth=mouth, special=special, frames=FR)
+job = dict(snowman=getattr(globals().get("g"), "SNOWMAN", None), snow=getattr(globals().get("g"), "SNOW", None), drones=getattr(globals().get("g"), "DRONES", None), sign=getattr(globals().get("g"), "SIGN", None), spot=getattr(globals().get("g"), "SPOT", None), noria=getattr(globals().get("g"), "NORIA", None), clock=getattr(globals().get("g"), "CLOCK", None), hito=getattr(globals().get("g"), "HITO", None), vote=getattr(globals().get("g"), "VOTE", False), old=OLD, n=N, goal=min(GOAL, int(os.environ.get("CIUDAD_CAP", "1000"))), goal_show=GOAL, tl={k: list(v) for k, v in P["tl"].items() if k in ("h", "s1", "s2", "s3", "cta")}, total=P["total"], mouth=mouth, special=special, frames=FR)
 os.makedirs(FR, exist_ok=True)
 jf = f"{FR}/job.json"; json.dump(job, open(jf, "w"))
 print(f"{SLUG}: {P['total']:.1f}s  tl={job['tl']}")

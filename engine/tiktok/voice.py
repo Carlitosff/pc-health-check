@@ -15,7 +15,8 @@ BASE_SPEED = 1.18
 MAX_SPEED = 1.55
 VSR = SR  # v8 (04/11): _synth_cached devuelve siempre audio a SR (Supertonic genera a 44,1 kHz; no lo bajamos a 24 kHz)
 FALLBACK = "kokoroN:em_alex"
-FALLBACK_USED = []  # textos que no pudo generar Supertonic: la tarea diaria debe avisar a Carlos si no está vacío
+FALLBACK_USED = []
+REEL_PAUSES = {",": 0.20, ";": 0.26, ":": 0.26, "—": 0.20, ".": 0.34, "?": 0.36, "!": 0.32, "…": 0.40}  # textos que no pudo generar Supertonic: la tarea diaria debe avisar a Carlos si no está vacío
 
 
 def _synth_cached(text, voice, speed):
@@ -24,7 +25,12 @@ def _synth_cached(text, voice, speed):
     if os.path.exists(path):
         return np.load(path)
     native_sr = 24000
-    if voice.startswith("supertonic:"):  # v8 (04/11, elegida por Carlos: voz 5, sid 4, con más pausas)
+    if voice.startswith("supertonic:") or voice.startswith("supertonicR:"):  # v8 (04/11, elegida por Carlos: voz 5, sid 4, con más pausas)
+        # v41 (30/11, A/B de voz del reto 10k): 'supertonicR:<sid>' = RITMO REEL: mismas pausas en comas y puntos pero más cortas
+        # (coma 0,20 s, punto 0,34 s) para sonar a narrador de reels y no a audiolibro. 'supertonic:<sid>' sigue igual.
+        saved = dict(supertonic_tts.PAUSES)
+        if voice.startswith("supertonicR:"):
+            supertonic_tts.PAUSES.update(REEL_PAUSES)
         try:
             a, native_sr, rep = supertonic_tts.synth(text, speed=speed, sid=int(voice.split(":")[1]))
             print("  pausas:", rep)
@@ -35,6 +41,8 @@ def _synth_cached(text, voice, speed):
             a, _ = kokoro_tts.synth_natural(text, voice=FALLBACK.split(":", 1)[1], speed=1.08)
             a = _polish(a / (np.abs(a).max() + 1e-9) * 0.9)
             native_sr = 24000
+        finally:
+            supertonic_tts.PAUSES.clear(); supertonic_tts.PAUSES.update(saved)
     elif voice.startswith("kokoroN:"):  # v6 (01/11 noche, elegida por Carlos: muestra D = em_alex, modelo fp32, frase entera)
         a, _ = kokoro_tts.synth_natural(text, voice=voice.split(":", 1)[1], speed=speed)
         a = _polish(a / (np.abs(a).max() + 1e-9) * 0.9)
