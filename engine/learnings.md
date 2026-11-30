@@ -323,6 +323,30 @@
 - TRIAL REEL y AUDIO: no enviados, siguen los bloqueos. Los 4 del 28/11: PUBLISHED en getScheduledPosts.
 - Investigación 29/11: guías de nov-2026 (dev.to fermainpariz, Social Media Examiner, Buffer) sin cambios primarios de Meta; Virlo (28/11, datos propios): los ganchos POV y la polémica son los que más suben en TikTok, el 'original sound' domina. Nada que cambie decisiones. Verificado: Wikipedia 'Flash lag illusion': 'a flash and a moving object that appear in the same location are perceived to be displaced from one another'; cita MacKay (Nature 181, 15/02/1958) y Romi Nijhawan, 'Motion extrapolation in catching', Nature 370: 256–257 (28/07/1994) para la explicación de extrapolación (el guion dice 'una explicación'). BMJ 1995; 311: 1668 (James A. Heathcote, 23/12/1995, 'Why do old men have big ears?'): 'In all, 206 patients were studied', 'on average by 0.22 mm a year' (estudio transversal: el guion habla de personas de distintas edades). USGS 'How Much Water is There on Earth?': 'the oceans hold about 96.5 percent of all Earth's water', océanos 1.338.000.000 km³, esfera de toda el agua 'about 860 miles (about 1,385 kilometers) in diameter'. NOAA Ocean Service: 'roughly half of the oxygen production on Earth comes from the ocean'. Cálculo propio: capa de 2,62 km; Madrid–Roma 1.364 km; 0,22 × 50 = 11 mm. Wikipedia 'Cognitive reflection test' no se pudo abrir (permiso); la pregunta de las máquinas es la nº 2 del mismo artículo de Frederick 2005 verificado el 22/11.
 
+
+## RETO 10.000 (desde 30/11/2026) — tabla diaria
+| Fecha | Seguidores (IGEV01, último dato) | Ganados vs día anterior | Faltan | Días al 01/01 | Ritmo necesario/día |
+|---|---|---|---|---|---|
+| 30/11 (dato 29/11) | 325 | −2 (327 → 325) | 9.675 | 32 | 302 |
+
+## VOZ A/B (30/11 → 04/12): nueva (VOICES_NEW = supertonicR:5, ritmo reel) frente a supertonic:4
+- Muestras (misma frase, Whisper): A supertonic:4 0,976 · B misma voz ritmo reel 1,0 · C sid 6 1,0 (f0 90 Hz, muy grave) · D sid 8 1,0 (f0 124, rango 8,4 semitonos) · E sid 5 0,976 (f0 134, rango 11,0 semitonos = la más expresiva) · A 7,1 semitonos. Elegida E para el A/B. Enviadas a Carlos A, D y E (repo: voz_ab/).
+- Bloqueos: Hugging Face (y espejos) sin acceso → Chatterbox Multilingual, F5-TTS, XTTS-v2 y Pocket TTS multilingüe no se pueden bajar; sherpa-onnx en GitHub solo tiene Pocket TTS en inglés (2026-01-26).
+- 30/11: voz nueva en 3801 (storytime, 13:00) y 3804 (P27, 17:30); supertonic:4 en 3803 (mito, 10:00) y 3802 (lotería, 19:30). Cruce explorar/explotar para no confundir voz con formato. Medir: tiempo medio, skip rate, envíos/1.000.
+| Fecha | Vídeo | Voz | Formato | Vistas | Envíos/1k | Tiempo medio | Skip |
+|---|---|---|---|---|---|---|---|
+
+- 30/11 VEREDICTO SEMANAL (reels 23–29/11, n=28, alcance 26.720, envíos 13 = 0,49/1.000):
+  serie 3D '¿Y si…?' 868 vistas de media · 1,14 envíos/1k · 8 com · 13,8 s → SE QUEDA (EXPLOTAR), con cliffhanger real.
+  mito 3D del cuerpo/mascotas 943 · 0,69 envíos/1k (orejas 3 envíos) · 11,7 s → SE QUEDA (EXPLOTAR), solo cuerpo con medida.
+  reto 2D 'la respuesta rápida falla' 1.266 · 0,27/1k · 15 com (el que más comenta) · 15,5 s → SE QUEDA solo 1–2 veces por semana.
+  ilusión 2D 1.409 (el que más vistas y tiempo) · 0,12/1k (1 envío en 7) · 16,4 s → SE MATA como fijo: retiene pero nadie lo manda.
+  Seguidores 330 (22/11) → 325 (29/11): −5 en la semana. Para 10.000 hacen falta 302/día: con el ritmo actual NO es realista sin un reel de 300k+. Hito propuesto: 1.000 antes del 1 de enero (~21/día) sin dejar de buscar el viral.
+- 30/11 lectura del diagnóstico: en 4 semanas NINGÚN reel ha pasado de ~2.200 vistas ni de 3 envíos. El techo es de distribución por envíos: hacen falta formatos que la gente mande a alguien concreto (historias reales, Navidad/dinero, cuerpo). Hoy se prueban: storytime real con giro (aeropuerto) y Lotería de Navidad con escala.
+- Investigación 30/11: guías de reels de nov-2026 (dev.to, Virlo 'storytime', Social Media Examiner) coinciden en storytime con giro, POV y escala; nada primario de Meta nuevo. Verificado: Wikipedia + Al Jazeera 13/11/2022 (Nasseri: T1 1988–2006, banco rojo, maletín robado, papeles de 1999 sin firmar, La Terminal 2004, murió en T2F el 12/11/2022); Cleveland Clinic (Kenneth Mayuga: 'doesn't really stop', pausa = 3 s, ojos por reflejo) y Live Science ('approaching 100 mph'); RMG y Astronomy feb-2015 (cielo negro sin atmósfera); Energy Education (−18 °C / 15 °C; UCAR −20 °C); El Debate 22/12/2025 (400.000 € décimo, 40.000 exentos, 20 %, 328.000 netos). DESCARTADO: 'sin atmósfera el mar herviría' (sin fuente con nombre).
+- getBestTimeToPostByNetwork 30/11 (lunes): 10 h 5.528 · 11 h 5.117 · 12 h 4.994 · 18 h 4.206 · 19 h 3.533 · 20 h 2.455 → última franja a las 19:30, no 20:30.
+- 30/11 (motor v41): `V['voices']` por vídeo y `core.VOICES_NEW`; `voice.py` acepta `supertonicR:<sid>` (ritmo reel: coma 0,20 s, punto 0,34 s); `check_voice.check(..., voice=)`; `ciudad3d.py --goal=10000` con geometría de 1.000 (`CIUDAD_CAP`) y `CLOCK.label`; escenas nuevas `v3d/aire.js` (cielo que se apaga a negro con Sol y estrellas, nubes que desaparecen, ondas de sonido que se cortan, globo que pierde la capa de aire) y `v3d/estornudo.js` (estornudo con chorro de gotas, corazón de vóxeles en el pecho y en corte con costillas que se aprietan, cronómetro 3D); 2D: monigote + terminal de aeropuerto con panel de persiana, bombo de lotería y rejilla de 100.000 números.
+
 ## Hooks que funcionan / no funcionan
 - IG 25/10 TOP (vistas): '3 cosas que hace tu cuerpo' 1633 · '3 mentiras que te creíste' 1474 (retención 70%) · cucharadita estrella de neutrones 1405 · miel no caduca 1390 (ret 69%) · humanidad en un terrón 1361 · medusa inmortal 1280 · 23 personas cumpleaños 1194 · más árboles que estrellas 1179.
 - Patrón ganador: UN dato de escala/número imposible, dicho en la primera frase, o listas de cuerpo/mitos. Ganan los de 'te rompe la cabeza' con número concreto.
