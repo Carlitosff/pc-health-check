@@ -203,7 +203,24 @@ let SMN=null;if(J.snowman){const SG=J.snowman.seg||'s3',[sx,sz]=J.snowman.at||[-
   tail.rotation.z=Math.sin(t*3.1)*.18;arms[1].rotation.z=-1.0-.45*Math.max(0,Math.sin((t-T[4])*5))*ss(T[4],T[4]+.3,t);G.rotation.y=Math.sin(t*.5)*.08;
   let an=0;for(let j=0;j<3;j++){const u=t-T[j]-.32;if(u>0&&u<1.2)an=Math.max(an,1-u/1.2)}pc.material.opacity=an;pd.forEach((d,i)=>{const u=Math.max(0,t-T[d[3]]-.32);pa[i*3]=d[0]*(.3+u*1.6);pa[i*3+1]=Math.max(0,.2+d[1]*u*2-u*u*3)+balls[d[3]].userData.y*.2;pa[i*3+2]=d[2]*(.3+u*1.6)});pc.geometry.attributes.position.needsUpdate=true}}
  if(J.snowman.shot){const[ox,oy,oz,qy]=J.snowman.shot;shots[SG]={p:V3(sx+ox,oy,sz+oz),q:V3(sx,qy,sz)}}}
-window.renderAt=t=>{const s=seg(t);const{p,q}=camAt(t);if(panel){drawPanel(t);panel.visible=s!=='s2'}if(NOR)NOR.draw(t,s);if(SPOT)SPOT.draw(t,s);if(FW.length)drawFW(t);if(SIGN)SIGN.draw(t,s);if(DRN)DRN.draw(t,s);if(SNW)SNW.draw(t,s);if(SMN)SMN.draw(t);cam.position.copy(p);cam.lookAt(q);
+// --- v42 (01/12): ÁRBOL DE NAVIDAD (J.tree = {seg:'s3', at:[x,z], s:1, bulbs:15, shot:[dx,y,dz,qy]}): crece del suelo piso a piso con muelle, se le
+// encienden 'bulbs' bolas de colores una a una (1 bola = 1 seguidor nuevo) y al final se enciende la estrella con destello. Sirve para todo diciembre.
+let TREE=null;if(J.tree){const SG=J.tree.seg||'s3',[tx0,tz0]=J.tree.at||[3.5,10],S=J.tree.s||1,NB=Math.max(1,J.tree.bulbs||12);const G=new THREE.Group();G.position.set(tx0,-.38,tz0);G.scale.setScalar(S);scene.add(G);
+ const trunk=new THREE.Mesh(new THREE.BoxGeometry(.5,.8,.5),new THREE.MeshStandardMaterial({color:0x5a3a1e}));trunk.position.y=.4;G.add(trunk);
+ const tiers=[[1.9,1.5,.8],[1.5,1.4,1.9],[1.1,1.3,2.9],[.7,1.2,3.85]].map(([rr,h,y],i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(rr,h,8),new THREE.MeshStandardMaterial({color:[0x1f7a3a,0x23883f,0x279445,0x2ba04b][i],roughness:.7,emissive:0x04200c,emissiveIntensity:.6,flatShading:true}));m.position.y=y+h/2;m.userData.y=y+h/2;G.add(m);return m});
+ const snowcap=tiers.map(t=>{const c=new THREE.Mesh(new THREE.ConeGeometry(t.geometry.parameters.radius*.55,t.geometry.parameters.height*.35,8),new THREE.MeshStandardMaterial({color:0xf2f6ff,roughness:.9,emissive:0x2a3550,emissiveIntensity:.5,flatShading:true}));c.position.y=t.geometry.parameters.height*.33;t.add(c);return c});
+ const PAL=[0xff2a3a,0xffc23a,0x2ad8ff,0xff3fb0,0x7dff6a,0xffffff];const q=mk(1201);const B=[];for(let i=0;i<NB;i++){const ti=i%4,t=tiers[ti],rr=t.geometry.parameters.radius,h=t.geometry.parameters.height;const f=.15+q()*.7;const a=q()*6.283;const y=t.userData.y-h/2+f*h*.8;const rad=rr*(1-f*.8)*.98+.05;
+  const col=PAL[i%PAL.length];const m=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0x222222,toneMapped:false}));m.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);G.add(m);const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.setScalar(1.1);gl.position.copy(m.position);G.add(gl);B.push({m,gl,col:new THREE.Color(col)})}
+ B.sort((a,b)=>a.m.position.y-b.m.position.y);
+ const star=new THREE.Mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshBasicMaterial({color:0x553f10,toneMapped:false}));star.position.y=5.35;G.add(star);const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffd860,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));sg.position.y=5.35;G.add(sg);
+ const lt=new THREE.PointLight(0xffd9a0,0,10,1.6);lt.position.set(0,3,2.4);G.add(lt);
+ TREE={G,draw(t){const a0=TL[SG][0]+.2,b0=TL[SG][1];G.visible=t>a0-.1;if(!G.visible)return;
+  tiers.forEach((m,i)=>{const u=t-a0-i*.28;if(u<0){m.visible=false;return}m.visible=true;const k=Math.min(1,u/.3);const sq=u>.3?Math.exp(-(u-.3)*7)*Math.cos((u-.3)*22)*.2:0;m.scale.set((1+sq)*k,(1-sq)*k,(1+sq)*k)});trunk.scale.y=Math.max(.01,ss(a0-.1,a0+.2,t));
+  const g0=a0+1.3,g1=Math.max(g0+1.5,b0-1.6);B.forEach((b,i)=>{const on=ss(g0+(g1-g0)*i/NB,g0+(g1-g0)*i/NB+.12,t);b.m.material.color.copy(b.col).multiplyScalar(.15+.85*on);const pop=on*(1+1.6*Math.exp(-Math.max(0,t-g0-(g1-g0)*i/NB)*3));b.gl.material.opacity=Math.min(1,.55*pop*(.8+.2*Math.sin(t*5+i)))});
+  const so=ss(g1+.1,g1+.45,t);star.material.color.set(0x553f10).lerp(new THREE.Color(0xffe070),so);star.rotation.y=t*1.4;star.scale.setScalar(1+.35*Math.exp(-Math.max(0,t-g1-.1)*3)*so);sg.material.opacity=.95*so;sg.scale.setScalar(2.4+1.6*so+.3*Math.sin(t*4));lt.intensity=5*so;
+  G.rotation.y=Math.sin(t*.4)*.12}};
+ if(J.tree.shot){const[ox,oy,oz,qy]=J.tree.shot;shots[SG]={p:V3(tx0+ox,oy,tz0+oz),q:V3(tx0,qy,tz0)}}}
+window.renderAt=t=>{const s=seg(t);const{p,q}=camAt(t);if(panel){drawPanel(t);panel.visible=s!=='s2'}if(NOR)NOR.draw(t,s);if(SPOT)SPOT.draw(t,s);if(FW.length)drawFW(t);if(SIGN)SIGN.draw(t,s);if(DRN)DRN.draw(t,s);if(SNW)SNW.draw(t,s);if(SMN)SMN.draw(t);if(TREE)TREE.draw(t);cam.position.copy(p);cam.lookAt(q);
  // cuántas encendidas
  const a1=TL.s1[0],b1=TL.s1[1];const lit=J.old+(J.n-J.old)*ss(a1+.5,b1-.25,t);
  const red_a=TL.s2?TL.s2[0]+1.4:1e9;

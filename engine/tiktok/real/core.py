@@ -966,3 +966,21 @@ def eyedropper(c, x, y, a=1.0, label_dy=-150, accent=0xFFFFC23A):
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx - 136, by - 44, 88, 88), 18, 18), stroke(with_alpha(WHITE, a), 3))
     draw_text(c, f"{r_}·{g_}·{b_}", bx + 46, by + 16, 40, with_alpha(WHITE, a), outline=0)
     return rgb
+
+
+# v42 (01/12): EMOJI A COLOR en el motor 2D (Noto Color Emoji, OFL; viene en la imagen del sistema). Iconos instantáneos para rankings,
+# comparaciones y retos sin dibujar a mano: emoji(c, '🦈', x, y, 220, alpha=1, rot=0). (x, y) = centro.
+_EMOJI_TF = None
+
+
+def emoji(c, ch, x, y, size, alpha=1.0, rot=0.0):
+    global _EMOJI_TF
+    if _EMOJI_TF is None:
+        _EMOJI_TF = skia.Typeface.MakeFromFile("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf")
+    f = skia.Font(_EMOJI_TF, 109)
+    k = size / 109.0
+    w = f.measureText(ch)
+    p = skia.Paint(); p.setAlphaf(max(0.0, min(1.0, alpha)))
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k)
+    c.drawString(ch, -w / 2, 40, f, p)
+    c.restore()
