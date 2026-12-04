@@ -151,7 +151,7 @@ let SIGN=null;if(J.sign){const W0=WIN[Math.min(J.n-1,WIN.length-1)],c=document.c
  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,toneMapped:false,depthTest:false,fog:false}));sp.renderOrder=20;scene.add(sp);
  const hl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(col),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));scene.add(hl);
  const SG=J.sign.seg||'s3',a=TL[SG][0];const pos=V3(W0.x,W0.y+2.6,W0.z+1.4);sp.position.copy(pos);hl.position.copy(pos);
- shots[SG]={p:V3(W0.x+.8,W0.y+1.4,W0.z+15),q:V3(W0.x,W0.y+1.5,W0.z)};
+ {const qy=J.sign.qy??1.5;shots[SG]={p:V3(W0.x+.8,W0.y+qy-.1,W0.z+15),q:V3(W0.x,W0.y+qy,W0.z)}};// v45 (04/12): J.sign.qy sube el encuadre para que el cartel no caiga bajo los subtítulos
  SIGN={draw(t,s){const on=t>=a+.35&&(s===SG||s==='cta');sp.visible=hl.visible=on;if(!on)return;const lt=t-a-.35;const fl=lt<.9?((Math.sin(lt*47)+Math.sin(lt*23))>.2?1:.15):1;const pu=1+.04*Math.sin(t*4);
   sp.material.opacity=fl;sp.scale.set(3.4*pu,2.55*pu,1);hl.material.opacity=.55*fl;hl.scale.setScalar(7*pu)}};}
 

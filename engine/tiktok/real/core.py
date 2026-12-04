@@ -17,10 +17,11 @@ HANDLE = "@videosparadormir2018"
 # v5 (31/10/2026 noche): Carlos elige la muestra C = Kokoro em_santa, 'respetando los tiempos, las comas':
 # síntesis por cláusula con su puntuación + silencios explícitos (kokoro_tts.synth_paced). Piper queda de respaldo.
 # v8 (04/11/2026 noche): Carlos elige la voz 5 (Supertonic 3, sid 4) 'que respete más las pausas'. Ver tts2/supertonic_tts.py
-VOICES = {"nar": ("supertonic:4", 1.1), "q": ("supertonic:4", 1.14)}
+VOICES_ST4 = {"nar": ("supertonic:4", 1.1), "q": ("supertonic:4", 1.14)}  # v8 (05/11–03/12); pierde el A/B del 04/12
 VOICES_ALEX = {"nar": ("kokoroN:em_alex", 1.08), "q": ("kokoroN:em_alex", 1.12)}  # v6-v7 (01/11-04/11), respaldo
 VOICES_SANTA = {"nar": ("kokoroP:em_santa", 1.0), "q": ("kokoroP:em_santa", 1.06)}  # v5 (31/10–01/11)
 VOICES_NEW = {"nar": ("supertonicR:5", 1.18), "q": ("supertonicR:5", 1.2)}  # v41 (30/11): candidata E (Supertonic 3 sid 5, voz masculina, ritmo reel) para el A/B de 5 días
+VOICES = dict(VOICES_NEW)  # v45 (04/12): gana el A/B de 5 días (supertonicR:5, ritmo reel): +1,5 s de tiempo medio y −3 pts de skip
 VOICES_PIPER = {"nar": ("piperS:es_ES-davefx-medium:0", 1.04), "q": ("piperS:es_ES-sharvard-medium:1", 1.02)}
 COUNT_DUR = 2.5
 GAP = 0.08
