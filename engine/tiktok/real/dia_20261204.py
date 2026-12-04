@@ -476,16 +476,28 @@ def s_uvas(c, t, P, V):
         K.emoji(c, "🥂", 200, 1640, 120 * clamp((lt - 1.5) / .4))
         K.emoji(c, "🎩", W - 200, 1640, 120 * clamp((lt - 1.7) / .4))
     elif sid == "s4":
-        # racimo que se tapa con una bolsa de papel
-        for i in range(14):
+        # racimo colgado de la parra que se tapa con una bolsa de papel (se sigue viendo el racimo a través)
+        c.drawLine(120, 860, W - 120, 860, stroke(0xFF5A3A1E, 18))
+        c.drawLine(W / 2, 860, W / 2, 960, stroke(0xFF3E6B2A, 10))
+        sw = 14 * math.sin(t * 1.5)
+        for i in range(15):
             row = int((math.sqrt(8 * i + 1) - 1) / 2); col = i - row * (row + 1) // 2
-            grape(c, W / 2 + (col - row / 2) * 70, 1000 + (4 - row) * 0 + row * 62, 36)
-        k = ease_io(clamp((lt - .8) / 1.2))
-        bag_h = 420 * k
-        rect(c, W / 2 - 230, 960 - 40 + 0, 460, bag_h, 0xFFD9B98A, 26)
-        if k > .9:
-            draw_text(c, "VINALOPÓ", W / 2, 1150, 70, 0xFF6B4A2A, shadow=False)
-        draw_text(c, "EN DICIEMBRE", W / 2, 1520, 64, GOLD)
+            n = 5 - row
+            grape(c, W / 2 + sw + (col - row / 2) * 78, 990 + (4 - row) * 70, 42)
+        k = ease_io(clamp((lt - .6) / 1.0))
+        if k > 0:
+            top = 930; hgt = 420 * k
+            bag = skia.Path(); bag.moveTo(W / 2 - 60 + sw, top); bag.lineTo(W / 2 + 60 + sw, top)
+            bag.lineTo(W / 2 + 250 + sw, top + hgt); bag.lineTo(W / 2 - 250 + sw, top + hgt); bag.close()
+            c.drawPath(bag, fill(with_alpha(0xFFE2C48F, .82)))
+            for f in range(5):
+                xx = W / 2 + sw + (f - 2) * 90 * k
+                c.drawLine(W / 2 + sw + (f - 2) * 20, top, xx, top + hgt, stroke(with_alpha(0xFFB8925A, .7), 4))
+            c.drawLine(W / 2 - 64 + sw, top + 10, W / 2 + 64 + sw, top + 10, stroke(0xFFB8925A, 10))
+            if k > .6:
+                draw_text(c, "BOLSA DE PAPEL", W / 2 + sw, top + hgt * .62, 50, 0xFF5A3A1E, shadow=False, alpha=clamp((k - .6) / .3))
+        draw_text(c, "VINALOPÓ · ALICANTE", W / 2, 1480, 56, GOLD)
+        draw_text(c, "UVA HASTA ENERO", W / 2, 1560, 46, WHITE, shadow=False)
     else:  # cta: el reloj otra vez, con las 12
         clockface(c, W / 2, 900, 170, t, 12, a=.9)
         for j, txt in enumerate(["CON PEPITAS", "SIN PEPITAS"]):
