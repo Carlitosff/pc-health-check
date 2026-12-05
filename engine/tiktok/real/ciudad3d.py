@@ -68,11 +68,50 @@ else:
     raise SystemExit("render 3D fallido tras 4 intentos")
 tl = job["tl"]
 surface_cache = {}
+
+
+def advent(c, t, A):
+    """v46 (05/12): CALENDARIO DE ADVIENTO DEL RETO (2D sobre la ciudad). ADVENT=dict(seg='s2', day=5, last=31, txt='+7', col=0xFF4ADE80).
+    Casillas del día `day` al `last`; las anteriores ya abiertas no salen. La de hoy se abre (puerta que gira) y enseña `txt`."""
+    sid = A.get("seg", "s2")
+    a, b = tl[sid]
+    if not (a - .1 <= t < b):
+        return
+    k_in = K.smooth((t - a) / .45) * (1 - K.smooth((t - b + .45) / .45))
+    days = list(range(A["day"], A.get("last", 31) + 1))
+    cols, bw, gap = 7, 118, 14
+    rows = (len(days) + cols - 1) // cols
+    x0 = W / 2 - (cols * bw + (cols - 1) * gap) / 2
+    y0 = A.get("y", 1080) + 60 * (1 - k_in)
+    ph = rows * (bw + gap) + 120
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0 - 30, y0 - 100, cols * bw + (cols - 1) * gap + 60, ph), 34, 34), fill(with_alpha(0xFF0B1638, .86 * k_in)))
+    draw_text(c, "CALENDARIO DEL RETO 10.000", W / 2, y0 - 38, 40, with_alpha(GOLD, k_in), shadow=False)
+    col = A.get("col", 0xFF4ADE80)
+    op = K.smooth((t - a - 1.0) / .7)
+    for i, d in enumerate(days):
+        r_, c_ = divmod(i, cols)
+        x = x0 + c_ * (bw + gap); y = y0 + r_ * (bw + gap)
+        rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, bw, bw), 18, 18)
+        if d == A["day"]:
+            K.glow(c, x + bw / 2, y + bw / 2, bw * 1.1, col, (.35 + .65 * op) * k_in)
+            c.drawRRect(rr, fill(with_alpha(0xFF04101E, k_in)))
+            draw_text(c, A.get("txt", "+1"), x + bw / 2, y + bw / 2 + 16, 46, with_alpha(col, op * k_in), shadow=False)
+            w = bw * max(0.0, 1 - op)  # la puerta gira hacia la izquierda
+            if w > 2:
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, bw), 18, 18), fill(with_alpha(0xFFB3202E, k_in)))
+                draw_text(c, str(d), x + w / 2, y + bw / 2 + 18, 52 * max(.2, w / bw), with_alpha(WHITE, k_in), shadow=False)
+        else:
+            last = d == A.get("last", 31)
+            c.drawRRect(rr, fill(with_alpha(0xFFFFC23A if last else 0xFF1E3A6E, k_in)))
+            draw_text(c, str(d), x + bw / 2, y + bw / 2 + 16, 44, with_alpha(0xFF0B1638 if last else WHITE, k_in), shadow=False)
 def scene(c, t, P_):
     i = int(round(t * 30))
     p = f"{FR}/f{min(i, int(P['total'] * 30)):05d}.jpg"
     im = skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(p, "rb").read()))
     c.drawImage(im, 0, 0)
+    adv = getattr(globals().get("g"), "ADVENT", None)
+    if adv:
+        advent(c, t, adv)
     a1, b1 = tl["s1"]
     if a1 <= t < tl['cta'][0]:  # v16: en el CTA, el contador ya no pisa a la obrera
         k = K.smooth((t - a1 - .5) / max(.1, b1 - a1 - .75))
