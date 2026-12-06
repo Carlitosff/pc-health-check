@@ -455,8 +455,13 @@ def vote(c, t, V, P):
     f = font(64, TF_BLACK)
     ws = [text_w(o, f) for o in opts]
     bw = max(max(ws) + 110, 300)
-    xs = (W / 2 - bw / 2 - 30, W / 2 + bw / 2 + 30)
-    cols = (0xFF1B2030, 0xFF1B2030)  # neutros en la pregunta: el color lo pone la respuesta
+    n = len(opts)
+    if n == 2:
+        xs = (W / 2 - bw / 2 - 30, W / 2 + bw / 2 + 30)
+    else:  # v47 (06/12): voto a 3 o más (p. ej. '1','2','3' en 'dos verdades y una mentira')
+        bw = min(bw, (W - 100) / n - 24)
+        xs = tuple(W / 2 + (i - (n - 1) / 2) * (bw + 24) for i in range(n))
+    cols = (0xFF1B2030,) * n  # neutros en la pregunta: el color lo pone la respuesta
     hook_on = t < 3.4
     rev_on = a is not None and a <= t < a + 2.8
     if not (hook_on or rev_on):
@@ -464,7 +469,7 @@ def vote(c, t, V, P):
     if hook_on:
         al = clamp((3.4 - t) / 0.3)
         for i, (o, x) in enumerate(zip(opts, xs)):
-            beat = 0.5 + 0.5 * math.sin(t * 5.5 + i * math.pi)
+            beat = 0.5 + 0.5 * math.sin(t * 5.5 + i * 2 * math.pi / n)
             sc = 1 + 0.06 * beat
             _vote_btn(c, x, y, bw, o, cols[i], al, sc, glow=beat)
         return
