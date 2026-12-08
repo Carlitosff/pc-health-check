@@ -1,7 +1,7 @@
 """Control de calidad del mp4 final (v13, 03/11). Mide lo que el ojo no ve en una preview.
 Motivo: 901 (147 vistas, view rate 46%) y la Ñ (177, 50%) murieron en los 3 primeros segundos con el mismo motor que da 1.800.
 Uso: python3 qa.py archivo.mp4 [más.mp4] [--steady]  -> OK / FALLO por vídeo; código de salida 1 si algo falla.
-  - duración 25–38 s, 1080x1920, audio presente, sin saturar (pico < -0.3 dB) y sin ser inaudible (media > -30 dB)
+  - duración 20–35 s, 1080x1920, audio presente, sin saturar (pico < -0.3 dB) y sin ser inaudible (media > -30 dB)
   - movimiento: tramos >1,2 s sin cambio apreciable (suma de diferencias por píxel), salvo con --steady
   - gancho: movimiento en los 3 primeros segundos y contraste del frame 0 (desviación de luminancia)"""
 import json, re, subprocess, sys
@@ -28,8 +28,8 @@ def check(f, steady=False):
     bad, info = [], {}
     dur, w, h, has_a = probe(f)
     info["dur"] = round(dur, 1)
-    if not 25 <= dur <= 38.6:
-        bad.append(f"duración {dur:.1f}s fuera de 25–38")
+    if not 20 <= dur <= 35.6:  # v49: 20–35 s desde el reto (30/11)
+        bad.append(f"duración {dur:.1f}s fuera de 20–35")
     if (w, h) != (1080, 1920):
         bad.append(f"resolución {w}x{h}")
     if not has_a:
