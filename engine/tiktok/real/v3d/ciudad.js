@@ -101,7 +101,7 @@ const shots={
  s3:J.goal>=500?{p:V3(0,13,wideZ+8),q:V3(0,17,-20)}:{p:V3(LW.x+1.2,LW.y+.3,LW.z+16),q:V3(LW.x-.4,LW.y+2,LW.z)},
  cta:J.clock?(J.clock.secs==null?{p:V3(.1,3,34.6),q:V3(.1,1.43,0)}:{p:V3(1.2,5.2,20),q:V3(1,2.6,0)}):{p:V3(.6,4.6,17.5),q:V3(.5,6.6,0)}};
 if(J.clock){shots.h={p:V3(1.4,4.4,25),q:V3(1.4,5.4,3)};if(J.hito)shots.s2={p:V3(focus.x+.6,focus.y-2,focus.z+19),q:V3(focus.x,focus.y+2.6,focus.z)};shots.s3={p:V3(PX-.4,PY+.35,PZ+9),q:V3(PX-.1,PY+1.5,PZ)}}
-if(J.noria){const[nx,nz]=J.noria.at||[-7.5,5.5];shots.h={p:V3(-3.4,4.4,34),q:V3(-3.4,6.4,2)};shots.s2={p:V3(nx+.8,3.6,nz+22),q:V3(nx,6.3,nz)};shots.s3={p:V3(nx-1,3.8,nz+21),q:V3(nx+.1,6.2,nz)}}
+if(J.noria){const[nx,nz]=J.noria.at||[-7.5,5.5];shots.h={p:V3(-3.4,4.4,34),q:V3(-3.4,6.4,2)};if(!J.hito)shots.s2={p:V3(nx+.8,3.6,nz+22),q:V3(nx,6.3,nz)};shots.s3={p:V3(nx-1,3.8,nz+21),q:V3(nx+.1,6.2,nz)}}
 function camAt(t){const ord=['h','s1','s2','s3','cta'];let p=shots.h.p.clone(),q=shots.h.q.clone();for(const k of ord.slice(1)){const a=TL[k][0],e=ss(a,a+.85,t);p.lerp(shots[k].p,e);q.lerp(shots[k].q,e)}p.x+=Math.sin(t*.55)*.35;p.y+=Math.sin(t*.8)*.12;const s=seg(t);if(s==='s1'||s==='s2')p.z-=(t-TL[s][0])*.32;return{p,q}}
 // --- v17 (06/11): LA NORIA DE LA CIUDAD: de la ventana 250 a la 300, cada seguidor pone 1 pieza de 50. En 300 se enciende y gira.
 let NOR=null;if(J.noria){const[nx,nz]=J.noria.at||[-7.5,5.5],RAD=3.4,HUB=4.5,g=new THREE.Group();g.position.set(nx,0,nz);scene.add(g);const wheel=new THREE.Group();wheel.position.y=HUB;g.add(wheel);
