@@ -220,7 +220,16 @@ let TREE=null;if(J.tree){const SG=J.tree.seg||'s3',[tx0,tz0]=J.tree.at||[3.5,10]
   const so=ss(g1+.1,g1+.45,t);star.material.color.set(0x553f10).lerp(new THREE.Color(0xffe070),so);star.rotation.y=t*1.4;star.scale.setScalar(1+.35*Math.exp(-Math.max(0,t-g1-.1)*3)*so);sg.material.opacity=.95*so;sg.scale.setScalar(2.4+1.6*so+.3*Math.sin(t*4));lt.intensity=5*so;
   G.rotation.y=Math.sin(t*.4)*.12}};
  if(J.tree.shot){const[ox,oy,oz,qy]=J.tree.shot;shots[SG]={p:V3(tx0+ox,oy,tz0+oz),q:V3(tx0,qy,tz0)}}}
-window.renderAt=t=>{const s=seg(t);const{p,q}=camAt(t);if(panel){drawPanel(t);panel.visible=s!=='s2'}if(NOR)NOR.draw(t,s);if(SPOT)SPOT.draw(t,s);if(FW.length)drawFW(t);if(SIGN)SIGN.draw(t,s);if(DRN)DRN.draw(t,s);if(SNW)SNW.draw(t,s);if(SMN)SMN.draw(t);if(TREE)TREE.draw(t);cam.position.copy(p);cam.lookAt(q);
+
+// --- v52 (11/12): ESTRELLAS FUGACES (J.meteors = {seg:'h', n:18, until:'cta'}): lluvia de meteoros (Gemínidas) con estela de puntos aditivos
+// que cruza el cielo en diagonal desde el inicio de 'seg' hasta el final de 'until'. Determinista (semilla fija), vale para cualquier noche de evento.
+let MET=null;if(J.meteors){const M=J.meteors,SG=M.seg||'h',UN=M.until||'cta',n=M.n||18,K=M.k||30,q=mk(911);const a0=TL[SG][0],b0=TL[UN][1];const ms=[];
+ for(let i=0;i<n;i++){const t0=a0+.2+(b0-a0-1)*(i+q()*.6)/n;const dir=V3(-1-q()*.4,-.42-q()*.25,.15).normalize();ms.push({t0,life:.55+q()*.35,p0:V3(-6+q()*46,M.y0||30+q()*20,(M.z0||-30)+q()*14),dir,v:34+q()*16,big:q()<.25?1.6:1})}
+ const c=document.createElement('canvas');c.width=c.height=64;{const g=c.getContext('2d');const d=g.createRadialGradient(32,32,0,32,32,32);d.addColorStop(0,'rgba(255,255,255,1)');d.addColorStop(.35,'rgba(255,255,255,.75)');d.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=d;g.fillRect(0,0,64,64)}
+ const g=new THREE.BufferGeometry(),pa=new Float32Array(n*K*3),ca=new Float32Array(n*K*3);g.setAttribute('position',new THREE.BufferAttribute(pa,3));g.setAttribute('color',new THREE.BufferAttribute(ca,3));
+ const mat=new THREE.PointsMaterial({map:new THREE.CanvasTexture(c),size:M.size||1.5,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});const pts=new THREE.Points(g,mat);pts.frustumCulled=false;pts.renderOrder=5;scene.add(pts);
+ MET={draw(t){ms.forEach((m,i)=>{const u=(t-m.t0)/m.life;const on=u>0&&u<1;const fade=on?Math.sin(Math.PI*Math.min(1,u*1.4))*(1-u*.5):0;for(let k=0;k<K;k++){const j=(i*K+k)*3;const d=Math.max(0,(t-m.t0)*m.v-k*(M.gap||1.1)*m.big);const P=m.p0.clone().addScaledVector(m.dir,d);pa[j]=P.x;pa[j+1]=P.y;pa[j+2]=P.z;const f=Math.min(1,fade*Math.pow(1-k/K,1.3)*m.big*1.4);ca[j]=f*(k<2?1:.75);ca[j+1]=f*(k<2?1:.88);ca[j+2]=f}});g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true}}}
+window.renderAt=t=>{const s=seg(t);const{p,q}=camAt(t);if(panel){drawPanel(t);panel.visible=s!=='s2'}if(NOR)NOR.draw(t,s);if(SPOT)SPOT.draw(t,s);if(FW.length)drawFW(t);if(SIGN)SIGN.draw(t,s);if(DRN)DRN.draw(t,s);if(SNW)SNW.draw(t,s);if(MET)MET.draw(t);if(SMN)SMN.draw(t);if(TREE)TREE.draw(t);cam.position.copy(p);cam.lookAt(q);
  // cuántas encendidas
  const a1=TL.s1[0],b1=TL.s1[1];const lit=J.old+(J.n-J.old)*ss(a1+.5,b1-.25,t);
  const red_a=TL.s2?TL.s2[0]+1.4:1e9;
