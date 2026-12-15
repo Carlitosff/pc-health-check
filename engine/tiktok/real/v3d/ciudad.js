@@ -21,8 +21,8 @@ const warm=new THREE.PointLight(0xffb060,38,40,1.6);warm.position.set(-3,5,9);sc
 const rim=new THREE.DirectionalLight(0xff4fb0,1.0);rim.position.set(14,6,-10);scene.add(rim);
 // --- cielo
 {const n=500,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(R()-.5)*240;p[i*3+1]=8+R()*110;p[i*3+2]=-70-R()*20}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8ff,size:.32,fog:false,transparent:true,opacity:.85})))
- const m=new THREE.Mesh(new THREE.CircleGeometry(4.2,48),new THREE.MeshBasicMaterial({color:0xfff2d8,fog:false}));m.position.set(-13,54,-68);scene.add(m);
- const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe9c0,opacity:.4,transparent:true,blending:THREE.AdditiveBlending,fog:false,depthWrite:false}));h.scale.set(34,34,1);h.position.copy(m.position);scene.add(h)}
+ const m=new THREE.Mesh(new THREE.CircleGeometry(4.2,48),new THREE.MeshBasicMaterial({color:0xfff2d8,fog:false}));m.position.set(-13,54,-68);if(!J.supermoon)scene.add(m);
+ const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe9c0,opacity:.4,transparent:true,blending:THREE.AdditiveBlending,fog:false,depthWrite:false}));h.scale.set(34,34,1);h.position.copy(m.position);if(!J.supermoon)scene.add(h)}
 // --- skyline lejano
 {const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d');g.fillStyle='#0c1236';g.fillRect(0,0,64,128);const q=mk(3);for(let y=4;y<124;y+=8)for(let x=4;x<60;x+=8)if(q()<.3){g.fillStyle=q()<.8?'#caa35e':'#6a7fd0';g.globalAlpha=.75;g.fillRect(x,y,4,5);g.globalAlpha=1}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;const mat=new THREE.MeshBasicMaterial({map:t});
@@ -229,7 +229,14 @@ let MET=null;if(J.meteors){const M=J.meteors,SG=M.seg||'h',UN=M.until||'cta',n=M
  const g=new THREE.BufferGeometry(),pa=new Float32Array(n*K*3),ca=new Float32Array(n*K*3);g.setAttribute('position',new THREE.BufferAttribute(pa,3));g.setAttribute('color',new THREE.BufferAttribute(ca,3));
  const mat=new THREE.PointsMaterial({map:new THREE.CanvasTexture(c),size:M.size||1.5,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});const pts=new THREE.Points(g,mat);pts.frustumCulled=false;pts.renderOrder=5;scene.add(pts);
  MET={draw(t){ms.forEach((m,i)=>{const u=(t-m.t0)/m.life;const on=u>0&&u<1;const fade=on?Math.sin(Math.PI*Math.min(1,u*1.4))*(1-u*.5):0;for(let k=0;k<K;k++){const j=(i*K+k)*3;const d=Math.max(0,(t-m.t0)*m.v-k*(M.gap||1.1)*m.big);const P=m.p0.clone().addScaledVector(m.dir,d);pa[j]=P.x;pa[j+1]=P.y;pa[j+2]=P.z;const f=Math.min(1,fade*Math.pow(1-k/K,1.3)*m.big*1.4);ca[j]=f*(k<2?1:.75);ca[j+1]=f*(k<2?1:.88);ca[j+2]=f}});g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true}}}
-window.renderAt=t=>{const s=seg(t);const{p,q}=camAt(t);if(panel){drawPanel(t);panel.visible=s!=='s2'}if(NOR)NOR.draw(t,s);if(SPOT)SPOT.draw(t,s);if(FW.length)drawFW(t);if(SIGN)SIGN.draw(t,s);if(DRN)DRN.draw(t,s);if(SNW)SNW.draw(t,s);if(MET)MET.draw(t);if(SMN)SMN.draw(t);if(TREE)TREE.draw(t);cam.position.copy(p);cam.lookAt(q);
+// --- v56 (15/12): SUPERLUNA (J.supermoon = {seg:'s2', at:[x,y,z], r:13, rise:14, shot:[[px,py,pz],[qx,qy,qz]]}): la Luna real (v3d/moon_disc.png, mapa NASA)
+// sube por detrás de los edificios desde el inicio de 'seg' y se queda hasta el final.
+let SMO=null;if(J.supermoon){const M=J.supermoon,SG=M.seg||'s2',[mx,my,mz]=M.at||[0,24,-64],RR=M.r||13;const tx=await new THREE.TextureLoader().loadAsync('/moon_disc.png');tx.colorSpace=THREE.SRGBColorSpace;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(RR*2,RR*2),new THREE.MeshBasicMaterial({map:tx,transparent:true,fog:false,toneMapped:false}));scene.add(m);
+ const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe9c0,opacity:.6,transparent:true,blending:THREE.AdditiveBlending,fog:false,depthWrite:false}));h.scale.set(RR*5,RR*5,1);scene.add(h);
+ SMO={draw(t){const a=TL[SG][0],k=ss(a,a+(M.dur||4),t);const y=my-(M.rise||14)*(1-k);m.visible=h.visible=t>a-.1;m.position.set(mx,y,mz);h.position.set(mx,y,mz-1);m.quaternion.copy(cam.quaternion);const dim=J.drones&&TL.s3?1-.85*ss(TL.s3[0],TL.s3[0]+.7,t):1;m.material.opacity=dim;h.material.opacity=.6*dim}};
+ if(M.shot)shots[SG]={p:V3(...M.shot[0]),q:V3(...M.shot[1])}}
+window.renderAt=t=>{const s=seg(t);const{p,q}=camAt(t);if(panel){drawPanel(t);panel.visible=s!=='s2'}if(NOR)NOR.draw(t,s);if(SPOT)SPOT.draw(t,s);if(FW.length)drawFW(t);if(SIGN)SIGN.draw(t,s);if(DRN)DRN.draw(t,s);if(SNW)SNW.draw(t,s);if(MET)MET.draw(t);if(SMO)SMO.draw(t);if(SMN)SMN.draw(t);if(TREE)TREE.draw(t);cam.position.copy(p);cam.lookAt(q);
  // cuántas encendidas
  const a1=TL.s1[0],b1=TL.s1[1];const lit=J.old+(J.n-J.old)*ss(a1+.5,b1-.25,t);
  const red_a=TL.s2?TL.s2[0]+1.4:1e9;

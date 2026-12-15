@@ -3,7 +3,7 @@ import {createRequire} from 'module';import http from 'http';import fs from 'fs'
 const require=createRequire(process.env.NODE_PATH+'/x.js');const pw=require('playwright');
 const root=path.dirname(new URL(import.meta.url).pathname);const job=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const stills=process.argv.slice(3).map(Number);
-const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json'};
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png'};
 const srv=http.createServer((q,s)=>{const u=q.url.split('?')[0];if(u==='/job.json'){s.writeHead(200,{'content-type':'application/json'});s.end(JSON.stringify(job));return}
  const f=path.join(root,u==='/'?'index.html':u);fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});s.end(d)})}).listen(0);
 await new Promise(r=>srv.once('listening',r));
