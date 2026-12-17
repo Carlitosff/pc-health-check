@@ -344,6 +344,7 @@
 | 14/12 (dato 13/12) | 413 | +3 (410 → 413; deseo 415 a 2; GEMÍNIDAS ESTA NOCHE = 22 envíos en 1.177, récord) | 9.587 | 18 | 533 |
 | 15/12 (dato 14/12) | 411 | −2 (413 → 411; PRIMERA BAJADA del reto; ciudad 'deseo a medias' 211 de alcance) | 9.589 | 17 | 564 |
 | 16/12 (dato 15/12) | 413 | +2 (411 → 413; SUPERLUNA DE NOCHEBUENA = 33 envíos en 1.408, nuevo récord) | 9.587 | 16 | 599 |
+| 17/12 (dato 16/12) | 411 | −2 (413 → 411; el PITIDO llega a 1.391 de alcance pero 2,2 envíos/1k; las 2 noticias con plan, hundidas) | 9.589 | 15 | 640 |
 
 ## VOZ A/B (30/11 → 04/12): nueva (VOICES_NEW = supertonicR:5, ritmo reel) frente a supertonic:4
 - Muestras (misma frase, Whisper): A supertonic:4 0,976 · B misma voz ritmo reel 1,0 · C sid 6 1,0 (f0 90 Hz, muy grave) · D sid 8 1,0 (f0 124, rango 8,4 semitonos) · E sid 5 0,976 (f0 134, rango 11,0 semitonos = la más expresiva) · A 7,1 semitonos. Elegida E para el A/B. Enviadas a Carlos A, D y E (repo: voz_ab/).
@@ -575,6 +576,21 @@
 - PRUEBA TÉCNICA DE AUDIO: recodificado a 80, 96 y 128 kbps AAC los 4 tonos sobreviven intactos; a 64 kbps desaparecen 12,5 y 14 kHz. Por eso el vídeo dice que 'el móvil y la aplicación también influyen'. Nunca usar 16 kHz o más.
 - Tendencias (Volume 15/12, New Engen 11/12): consejo anclado a una fecha, cifra concreta en el primer texto, resultado en el segundo uno, prueba física visible. Aplicado en 5402 (mensaje para copiar) y 5403.
 - Motor v57: `tone_hook()` (tonos puros que sustituyen a la mezcla), `chat()`/`message()`/`bubble()` (chat de grupo genérico), `corona()` (eclipse parcial → total), `mum()`, `candle()`; `SLEIGH` en `ciudad.js` (trineo y renos de bloques por delante de la Luna).
+
+## 17/12 — métricas de ayer (16/12) y decisiones
+- Reels 16/12 (Metricool 17/12 06:40; vistas / alcance · likes · com · envíos (por 1.000) · guardados · tiempo medio · view rate · skip): ¿QUÉ PITIDO OYES? 10:00 1.595 / 1.391 · 52 (37/1k) · 5 · 3 (2,2/1k) · 4 · 13,5 s · 56,1 % · 43,9 % | CIUDAD 413 trineo 11:30 361 / 327 · 2 · 1 · 0 · 0 · 7,7 s · 60,5 % · 39,5 % | décimo compartido 13:00 96 / 89 · 0 · 1 · 0 · 0 · 9,1 s · 50,0 % · 50,0 % | eclipse 2027 17:30 162 / 144 · 1 · 1 · 0 · 0 · 7,8 s · 42,6 % · 57,4 % | Nochebuenas con tu madre 19:30 148 / 120 · 1 · 1 · 0 · 0 · 13,3 s · 64,7 % · 35,3 %.
+- Actualizado 15/12: SUPERLUNA 1.917 / 1.560 · 109 likes (70/1k) · 39 envíos (25,0/1k) · 14 guardados. 13/12: Gemínidas esta noche 1.552 / 1.297 · 25 envíos (19,3/1k).
+- SEGUIDORES 413 → 411 (−2). 18 días: 325 → 411 (+86, 4,8/día) frente a 640/día necesarios: NO realista.
+- LECTURA DEL CRUCE (1 día): explorar a las 10:00 = 1.391; explotar a las 13:00 y 17:30 = 89 y 144. La franja sola NO lo explica: la de 17:30 era 'buena' y se hundió. Patrón de los últimos 9 días: las PRUEBAS EN DIRECTO (memoria, dedo, carta, siluetas, pitido) pasan de 1.000 de alcance casi siempre y a cualquier hora (la excepción, la espiral de mirar 15 s: 190, y el cronómetro: 322). La NOTICIA ÚTIL es todo o nada: 2 de 7 pasan de 1.000 (Gemínidas, superluna) y son las que más se envían; si hay que gestionar algo (décimo) o queda lejos (2027), se hunde.
+- EXPLORAR frente a EXPLOTAR (16/12): explorar 1.391 (3 envíos) y 120 (0); explotar 89 y 144 (0). Gana explorar por primera vez desde el 12/12.
+- Ranking envíos/1.000, 7 días (10–16/12, alcance ≥200): superluna 25,0 · Gemínidas esta noche 19,3 · Gemínidas mañana 12,4 · Gemínidas última 6,8 · carta 4,6 · pitido 2,2 · resto ≤1. EXPLOTAR = noticia útil con plan (hoy emocional y de familia) + prueba en directo.
+- VOZ: Hugging Face sigue bloqueado (403 del proxy) y la consulta a las releases de sherpa-onnx volvió vacía (no concluyente; repetirla). supertonicR:5 en todo (A/B cerrado el 04/12). En 5503 la 'llamada falsa' es supertonic:4 filtrada como teléfono, a propósito. FALLBACK vacío.
+- Hoy 17/12 (2D salvo la ciudad): 10:00 EXPLORAR el día con menos cumpleaños (5501) · 11:30 CIUDAD 411, pista de hielo (5509) · 13:00 EXPLORAR refranes con emojis (5502) · 17:30 EXPLOTAR voz clonada y palabra clave (5503) · 19:30 EXPLOTAR ¿reconoces estos sonidos? (5504).
+- MEDIR MAÑANA: ¿las dos pruebas en directo (13:00 y 19:30) pasan de 1.000? Si sí, manda el FORMATO y no la hora: subir a 3 pruebas en directo al día. ¿5503 envía? Si cae, la noticia útil se reserva para eventos de cielo o calendario y no se hace a diario.
+- Verificado 17/12 (prensa, no fuentes primarias): Euronews ES 02/04/2026 (INE 1921–2020: 25/12 el de menos alumbramientos) y Mujer y Madre Hoy (INE 2010–19: 25/12, 1/1, 6/1; 410 nacidos el 25/12/2020 de 339.206 → media 927, cálculo propio; OJO, el mismo artículo dice 'un 20 % menos' de media en la década: el guion solo compara 2020). ¡HOLA! 17/11/2025 (Policía Nacional e INCIBE: palabra clave, 'una frase absurda', colgar y llamar al número real) y Telecinco 22/04/2026. Los segundos para clonar discrepan (3 o 15): se dice 'unos segundos'.
+- Tendencias (que.es 14/12, New Engen 11/12, Lightreel 05/12, Virlo semana 30/11): nostalgia en la que reconocer ES participar, revelación retenida, y misterio/afirmación por delante de la pregunta genérica. Aplicado en 5504 y 5503.
+- check_voice: 'A caballo regalado' se avisa por el tope de tokens de Whisper; 'Primer sonido' no se entendía → reescrito. Los sonidos retro se han revisado por espectrograma y nivel, NO de oído.
+- Motor v58: `retro()` (4 sonidos sintetizados), `retro_hook()`, `phone_band()`, `refran()`, `year()`, `leaf()`, dibujos `tv`, `phone`, `printer`, `modem`; `RINK` en `ciudad.js` (con `hook` para el plano del gancho). Los rótulos del gancho SIN '|': partidos, la portada de 0,9 s sale a medias.
 
 ## Hooks que funcionan / no funcionan
 - IG 25/10 TOP (vistas): '3 cosas que hace tu cuerpo' 1633 · '3 mentiras que te creíste' 1474 (retención 70%) · cucharadita estrella de neutrones 1405 · miel no caduca 1390 (ret 69%) · humanidad en un terrón 1361 · medusa inmortal 1280 · 23 personas cumpleaños 1194 · más árboles que estrellas 1179.
