@@ -345,6 +345,7 @@
 | 15/12 (dato 14/12) | 411 | −2 (413 → 411; PRIMERA BAJADA del reto; ciudad 'deseo a medias' 211 de alcance) | 9.589 | 17 | 564 |
 | 16/12 (dato 15/12) | 413 | +2 (411 → 413; SUPERLUNA DE NOCHEBUENA = 33 envíos en 1.408, nuevo récord) | 9.587 | 16 | 599 |
 | 17/12 (dato 16/12) | 411 | −2 (413 → 411; el PITIDO llega a 1.391 de alcance pero 2,2 envíos/1k; las 2 noticias con plan, hundidas) | 9.589 | 15 | 640 |
+| 18/12 (dato 17/12) | 410 | −1 (411 → 410; refranes 1.275 y sonidos 1.446 de alcance pero 1 envío cada uno; ciudad 'pista de hielo' 134 de alcance) | 9.590 | 14 | 685 |
 
 ## VOZ A/B (30/11 → 04/12): nueva (VOICES_NEW = supertonicR:5, ritmo reel) frente a supertonic:4
 - Muestras (misma frase, Whisper): A supertonic:4 0,976 · B misma voz ritmo reel 1,0 · C sid 6 1,0 (f0 90 Hz, muy grave) · D sid 8 1,0 (f0 124, rango 8,4 semitonos) · E sid 5 0,976 (f0 134, rango 11,0 semitonos = la más expresiva) · A 7,1 semitonos. Elegida E para el A/B. Enviadas a Carlos A, D y E (repo: voz_ab/).
@@ -591,6 +592,21 @@
 - Tendencias (que.es 14/12, New Engen 11/12, Lightreel 05/12, Virlo semana 30/11): nostalgia en la que reconocer ES participar, revelación retenida, y misterio/afirmación por delante de la pregunta genérica. Aplicado en 5504 y 5503.
 - check_voice: 'A caballo regalado' se avisa por el tope de tokens de Whisper; 'Primer sonido' no se entendía → reescrito. Los sonidos retro se han revisado por espectrograma y nivel, NO de oído.
 - Motor v58: `retro()` (4 sonidos sintetizados), `retro_hook()`, `phone_band()`, `refran()`, `year()`, `leaf()`, dibujos `tv`, `phone`, `printer`, `modem`; `RINK` en `ciudad.js` (con `hook` para el plano del gancho). Los rótulos del gancho SIN '|': partidos, la portada de 0,9 s sale a medias.
+
+## 18/12 — métricas de ayer (17/12) y decisiones
+- Reels 17/12 (Metricool 18/12 06:40; vistas / alcance · likes · com · envíos (por 1.000) · guardados · tiempo medio · view rate · skip): menos cumpleaños 10:00 770 / 664 · 13 (20/1k) · 1 · 0 · 0 · 12,9 s · 67,6 % · 32,4 % | CIUDAD 411 pista de hielo 11:30 163 / 134 · 0 · 2 · 0 · 0 · 6,3 s · 47,0 % · 53,0 % | REFRANES CON EMOJIS 13:00 1.476 / 1.275 · 29 (23/1k) · 2 · 1 (0,8/1k) · 1 · 15,2 s · 66,8 % · 33,2 % | palabra clave 17:30 187 / 166 · 4 · 1 · 1 (6,0/1k, muestra mínima) · 0 · 9,6 s · 61,9 % · 38,1 % | SONIDOS RETRO 19:30 1.697 / 1.446 · 42 (29/1k) · 1 · 1 (0,7/1k) · 7 · 15,9 s · 61,4 % · 38,6 %.
+- Actualizado 16/12: pitido 1.614 / 1.402 · 3 envíos (2,1/1k); eclipse 177; madre 177; décimo 116; ciudad 395.
+- SEGUIDORES 411 → 410 (−1). 19 días: 325 → 410 (+85, 4,5/día) frente a 685/día necesarios: NO realista.
+- LECTURA: el cruce de franjas queda resuelto: manda el formato. 10 de las 12 pruebas en directo del 09 al 17/12 pasan de 1.000. Pero el 17/12 hubo 3 envíos en 3.685 de alcance sumado: alcance sí, crecimiento no. Lo único que se envía de verdad sigue siendo el CIELO CON FECHA (superluna 24,9/1k · Gemínidas 19,3/1k).
+- EXPLORAR frente a EXPLOTAR (17/12): explorar 664 y 1.275; explotar 166 y 1.446. Empate.
+- Ranking envíos/1.000, 7 días (11–17/12, alcance ≥200): superluna 24,9 · Gemínidas esta noche 19,3 · Gemínidas mañana 12,4 · Gemínidas última 6,8 · carta 4,6 · pitido 2,1 · pon el dedo 0,8 · refranes 0,8 · sonidos 0,7.
+- VOZ: Hugging Face sigue con 403 del proxy (18/12). supertonicR:5 en los 5; FALLBACK vacío. A/B cerrado el 04/12.
+- Hoy 18/12 (2D salvo la ciudad): 10:00 EXPLOTAR la noche más larga (5601) · 11:30 CIUDAD 410, apagón (5609) · 13:00 EXPLORAR villancico con 4 notas (5602) · 17:30 EXPLOTAR te adivino el animal (5603) · 19:30 EXPLORAR ¿quién se ha comido el turrón? (5604).
+- MEDIR MAÑANA: ¿5601 envía >10/1k (cielo + persona que lo ha pasado mal)? ¿5603 envía más que las otras pruebas por necesitar a otra persona? ¿la ciudad con apagón en el frame 23 sube de 134 de alcance?
+- Verificado 18/12: Artículo 14 (14/12/2026, cita al Observatorio Astronómico Nacional/IGN), tiempo.com y salidapuestasol.com: solsticio lunes 21/12/2026 21:50 peninsular; Madrid puesta 17:51, salida 08:34 o 08:35 según fuente, 9 h 17 min de luz (tiempo.com da 9 h 16), noche 14 h 43 min; 1/2: +51 min 06 s. La web del IGN no se leyó directamente. La curva intermedia del contador (2 ENE, 5 MIN…) es una interpolación propia ajustada a 1/1 (+3:46), 15/1 (+19:24) y 1/2.
+- Tendencias (que.es 14/12, New Engen 11/12, Lightreel 05/12): la ventana navideña se cierra el 25/12; reflexión de fin de año ('no he hecho mucho este año'), reto con fecha límite y afirmación por delante. Aplicado en 5601.
+- check_voice: 'mono, en Dinamarca' se entendía mal → reescrito sin coma. 'Adeste fideles' no lo reconoce Whisper (es latín). Las melodías se han comprobado nota a nota en el código y por forma de onda, NO de oído.
+- Motor v59: `music_box()`, `mbnote()`, `bell()`, `lineup()`, `turron()`, `eye()`, `vortex()`, `clock()`, `startrail()`, `DREAM` en `ciudad.js`.
 
 ## Hooks que funcionan / no funcionan
 - IG 25/10 TOP (vistas): '3 cosas que hace tu cuerpo' 1633 · '3 mentiras que te creíste' 1474 (retención 70%) · cucharadita estrella de neutrones 1405 · miel no caduca 1390 (ret 69%) · humanidad en un terrón 1361 · medusa inmortal 1280 · 23 personas cumpleaños 1194 · más árboles que estrellas 1179.
