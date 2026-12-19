@@ -608,6 +608,20 @@
 - check_voice: 'mono, en Dinamarca' se entendía mal → reescrito sin coma. 'Adeste fideles' no lo reconoce Whisper (es latín). Las melodías se han comprobado nota a nota en el código y por forma de onda, NO de oído.
 - Motor v59: `music_box()`, `mbnote()`, `bell()`, `lineup()`, `turron()`, `eye()`, `vortex()`, `clock()`, `startrail()`, `DREAM` en `ciudad.js`.
 
+## 19/12 — métricas de ayer (18/12) y decisiones
+- Reels 18/12 (Metricool 19/12 06:40; vistas / alcance · likes · com · envíos (por 1.000) · guardados · tiempo medio · view rate · skip): la noche más larga 10:00 358 / 298 · 13 · 1 · 0 · 1 · 12,5 s · 64,2 % · 35,8 % | CIUDAD 410 apagón 11:30 353 / 305 · 4 · 3 · 0 · 0 · 8,7 s · 61,7 % · 38,3 % | VILLANCICO 4 NOTAS 13:00 1.768 / 1.527 · 51 (33/1k) · 1 · 0 · 2 · 19,7 s · 72,1 % · 27,9 % | TE ADIVINO UN ANIMAL 17:30 2.294 / 1.605 · 40 (25/1k) · 7 · 13 (8,1/1k) · 3 · 16,0 s · 65,1 % · 34,9 % | TURRÓN 19:30 1.825 / 1.480 · 20 (14/1k) · 2 · 1 (0,7/1k) · 0 · 15,6 s · 69,2 % · 30,8 %.
+- SEGUIDORES 410 → 418 (+8, el mejor día desde el +20 del 08/12). 20 días: 325 → 418 (+93, 4,7/día) frente a 737/día necesarios: NO realista. Sí es realista 450–480 el 31/12; 500 pide ~6,3/día.
+- HIPÓTESIS DE AYER CONFIRMADA: el truco que necesita a otra persona envía 10 veces más que las demás pruebas y trae el récord de vistas (2.294, por encima del máximo de 2.155 anotado). n=1: hoy se repite en los 4.
+- El cielo sin destinatario de fiesta se hunde (noche más larga 298, 0 envíos): de 'cielo con fecha' solo quedan Nochebuena y la superluna.
+- EXPLORAR frente a EXPLOTAR (18/12): explorar 1.527 y 1.480 (1 envío); explotar 298 y 1.605 (13 envíos).
+- Ranking envíos/1.000, 7 días (12–18/12, alcance ≥200): superluna 24,8 · Gemínidas esta noche 19,3 · Gemínidas mañana 12,4 · TE ADIVINO UN ANIMAL 8,1 · Gemínidas última 6,8 · carta 4,6 · gato 9,5 (2 de 210, muestra mínima) · pitido 2,1.
+- VOZ: Hugging Face sigue con 403 del proxy (19/12); el repo k2-fsa/sherpa-onnx no es accesible por API en esta tarea. supertonicR:5 en los 5; FALLBACK vacío. A/B cerrado el 04/12.
+- MEDIR MAÑANA: ¿5701 envía >10/1k en su segunda vuelta con plan nuevo? ¿5702 llega a los grupos de familia (envíos y comentarios con números)? ¿5703 repite los 8/1k? ¿La torre del reloj sube la ciudad de 305?
+- Verificado 19/12: elfolio.es (12/12/2026: llena 24/12 02:28, ~356.700 km, salida Madrid 18:19, Barcelona 17:50) y PyEphem (coincide). Previsión: La Voz del Sur (16/12/2026, portavoz de AEMET): 'tiempo estable en gran parte de España', lluvia limitada al extremo norte; dxtadaptado (18/12) dice sin lluvias. El blog de AEMET no se pudo leer: va rotulado 'vía La Voz del Sur' y 'a día de hoy'.
+- DESCARTADO por datos: 'te leo la mente: zanahoria'. En las normas en español (Aizpurua y Lizaso 2015, leídas solo en resumen) la respuesta más frecuente en verduras es lechuga y en frutas manzana (~1 de cada 3): fallaría demasiado.
+- Tendencias (New Engen 18/12, Lightreel 05/12): retos en grupo de familia, resultado en el primer fotograma, predicción que se cumple al final. Aplicado en 5702, 5703 y 5704.
+- Motor v60: `gift()`, `gift_grid()`, `karaoke()`, `metronome()`, `psychic_table()` (assert sobre los 90 números), `polvoron()`, `balcony()`, `TOWER` y `RINK.mark` en `ciudad.js`.
+
 ## Hooks que funcionan / no funcionan
 - IG 25/10 TOP (vistas): '3 cosas que hace tu cuerpo' 1633 · '3 mentiras que te creíste' 1474 (retención 70%) · cucharadita estrella de neutrones 1405 · miel no caduca 1390 (ret 69%) · humanidad en un terrón 1361 · medusa inmortal 1280 · 23 personas cumpleaños 1194 · más árboles que estrellas 1179.
 - Patrón ganador: UN dato de escala/número imposible, dicho en la primera frase, o listas de cuerpo/mitos. Ganan los de 'te rompe la cabeza' con número concreto.
