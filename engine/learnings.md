@@ -349,6 +349,7 @@
 | 19/12 (dato 18/12) | 418 | +8 (410 → 418; TE ADIVINO UN ANIMAL, 8,1 envíos/1k; mejor día desde el 08/12) | 9.582 | 13 | 737 |
 | 20/12 (dato 19/12; ganados del día sin dato en IGEV43) | 418 | +0 (418 → 418 pese al récord de alcance de LA CITA: 2.777 y 26 envíos; ciudad 203 de alcance) | 9.582 | 12 | 799 |
 | 21/12 (dato 20/12; IGEV43 20/12 sin dato) | 439 | **+21 (418 → 439; RÉCORD del reto: CALCULADORA DEL CUMPLEAÑOS 3.605 vistas y 12 envíos + CIUDAD del tren 1.476 de alcance)** | 9.561 | 11 | 869 |
+| 22/12 (dato 21/12; IGEV43 21/12 sin dato) | 441 | +2 (439 → 441; la ciudad que CELEBRA el tren lleno cayó a 147 de alcance; calculadora de la edad 1.900 de alcance pero 1 envío) | 9.559 | 10 | 956 |
 
 ## VOZ A/B (30/11 → 04/12): nueva (VOICES_NEW = supertonicR:5, ritmo reel) frente a supertonic:4
 - Muestras (misma frase, Whisper): A supertonic:4 0,976 · B misma voz ritmo reel 1,0 · C sid 6 1,0 (f0 90 Hz, muy grave) · D sid 8 1,0 (f0 124, rango 8,4 semitonos) · E sid 5 0,976 (f0 134, rango 11,0 semitonos = la más expresiva) · A 7,1 semitonos. Elegida E para el A/B. Enviadas a Carlos A, D y E (repo: voz_ab/).
@@ -716,3 +717,18 @@
 - MEDIR MAÑANA: ¿la calculadora 2 (edad) repite >4/1k y guardados? ¿Las tarjetas (respuesta propia sin calculadora) envían? ¿El POV nostálgico con destinatario concreto ('tu primo de aquella mesa') envía más que 'al grupo'? ¿La ciudad del tren lleno aguanta >1.000?
 - Motor v62: `magic_card()` (tarjeta binaria 4×4 con asserts de las 31 sumas), `ab_cards()` (dilema A/B con cuenta atrás) en `dia_20261221.py`; `TRAIN.full` en `ciudad.js` (tren lleno: chispas de colores y pasajeros que saltan).
 
+
+## 22/12 — métricas de ayer (21/12) y decisiones
+- Reels 21/12 (Metricool 22/12 06:40; vistas / alcance · likes (por 1.000) · com · envíos (por 1.000) · guardados · tiempo medio · view rate · skip): TU EDAD EN LA CALCULADORA 10:00 2.869 / 1.900 · 32 (17) · 2 · 1 (0,5) · 16 · 18,1 s · 54,6 % · 45,4 % | CIUDAD 439 tren lleno 11:30 172 / 147 · 0 · 1 · 0 · 0 · 5,2 s · 52,1 % · 47,9 % | POV LA MESA DE LOS NIÑOS 13:00 1.294 / 1.120 · 36 (32) · 1 · 3 (2,7) · 3 · 14,2 s · 73,8 % · 26,2 % | TARJETAS MÁGICAS 17:30 2.021 / 1.449 · 27 (19) · 3 · 1 (0,7) · 1 · 18,4 s · 55,4 % · 44,6 % | ¿QUÉ HARÍAS EN NOCHEBUENA? 19:30 (a ~12 h) 190 / 161 · 1 · 1 · 0 · 0 · 9,9 s · 58,6 %.
+- Actualizado 20/12 (48 h): CALCULADORA DEL CUMPLEAÑOS 5.083 / 3.500 · 83 likes · 27 envíos (7,7/1k) · 20 guardados (sigue creciendo). Ciudad tren 1.730 / 1.491.
+- SEGUIDORES 439 → 441 (+2, IGEV01 21/12).
+- LECTURA 1: la calculadora 2 (edad) dio alcance y guardados pero NO envíos (1): adivinar algo tuyo no da motivo para mandarlo; el cumpleaños sí ('sabrás cuándo felicitarle': el resultado sirve PARA la otra persona). Hoy se prueba el aniversario (pareja: 'si no le sale, tenéis que hablar').
+- LECTURA 2: CIUDAD = 147 de alcance el día que celebra (tren lleno) frente a 1.491 el día que pide llenarlo. 3.ª vez que una ciudad-celebración se hunde (400 'ya brilla' 390; deseo cumplido 211). Regla: la ciudad SIEMPRE pide algo pendiente, nunca celebra en el gancho.
+- LECTURA 3: tiempo medio sube con los trucos largos (18 s), pero el skip de 45 % en tarjetas y edad dice que el gancho de 'abre la calculadora' ya no sorprende igual a la segunda.
+- Ranking envíos/1.000, 7 días (15–21/12, alcance ≥200): superluna 24,7 · LA CITA 9,3 · animal 8,0 · CALCULADORA CUMPLEAÑOS 7,7 · POV mesa de los niños 2,7 · quién de los dos 2,5 · pitido 2,1 · resto ≤1,4.
+- EXPLORAR frente a EXPLOTAR (21/12): explorar 1.120 (3 envíos) y 161 (0, aún a 12 h); explotar 1.900 (1) y 1.449 (1). Hoy ningún explotar repitió el envío: el patrón no es 'calculadora', es 'el resultado es útil para otra persona concreta'.
+- VOZ: Hugging Face sigue con 403 del proxy (22/12, curl). supertonicR:5 en los 5 (A/B cerrado el 04/12). FALLBACK vacío.
+- INVESTIGACIÓN: las guías de esta semana (Mean CEO, Later, Buffer) no traen nada nuevo frente al 21/12 (audios, recaps, 'comenta X').
+- Hoy 22/12 (2D salvo la ciudad, voz supertonicR:5 en todo): 10:00 EXPLOTAR las uvas dos veces con quien tienes lejos (6001) · 11:30 CIUDAD 441 +2, tren de 11 con 9 '?' + superluna asomando (6009) · 13:00 EXPLORAR 3 preguntas para tu abuela (6002) · 17:30 EXPLOTAR calculadora del aniversario (6003) · 19:30 EXPLORAR 3 inocentadas para el 28 (6004).
+- MEDIR MAÑANA: ¿las uvas ×2 (persona lejana + encargo 'a la 1, nuestras uvas') repiten >8/1k como la cita? ¿El aniversario (resultado para la pareja) vuelve a enviar como el cumpleaños? ¿La ciudad que pide vuelve a >1.000? ¿Las inocentadas se guardan?
+- Motor v63: `world_clock()`, `videocall()`, `googly()`, `frozen_bowl()`, `rec_badge()`, `cal_sheet()`, `grape_bunch()` y `STEPS` genérico de calculadora en `dia_20261222.py`. Whisper: 'nueve asientos' se oye 'novecientos': cifra + palabra que empieza por vocal se funde; usa 'nueve pasajeros'.
