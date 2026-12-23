@@ -28,8 +28,8 @@ def check(f, steady=False):
     bad, info = [], {}
     dur, w, h, has_a = probe(f)
     info["dur"] = round(dur, 1)
-    if not 20 <= dur <= 35.6:  # v49: 20–35 s desde el reto (30/11)
-        bad.append(f"duración {dur:.1f}s fuera de 20–35")
+    if not 12 <= dur <= 25.6:  # v64 (23/12): 12–18 s, hasta 25 s si el truco tiene pasos
+        bad.append(f"duración {dur:.1f}s fuera de 12–25")
     if (w, h) != (1080, 1920):
         bad.append(f"resolución {w}x{h}")
     if not has_a:

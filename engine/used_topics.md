@@ -174,6 +174,12 @@ TOP 5 ¿qué animal es MÁS FUERTE? en veces su peso (hormiga cortadora x50 · h
 - 2026-12-11 (producción automática, solo IG, motor v52, voz supertonicR:5 en todo): 10:00 top 5 ¿qué animal es más fuerte?, 2D, EXPLOTAR (4901) · 11:30 CIUDAD 406 +0, estrellas fugaces (4909) · 13:00 ¿en qué acaba más veces el Gordo?, 2D, EXPLORAR (4902) · 17:30 test de memoria nivel 3, 2D, EXPLOTAR (4903) · 19:30 adivina el país por su silueta, 2D, EXPLORAR (4904).
 
 ## Series abiertas (PRIORIDAD)
+## Lote 23/12/2026 (dia_20261223.py 6101; ciudad3d.py 6109) — @construimosunaciudad día 1 (meta 10.000 antes del 15/01), motor v64, voz supertonicR:5
+PANEL DE SALIDAS DE LA SUPERLUNA (salida de la Luna el 24/12: Barcelona 17:50, Palma 17:55, Zaragoza 18:02, Bilbao 18:04, Valencia 18:08, Madrid 18:19, A Coruña 18:26, Málaga 18:35, Sevilla 18:40, Las Palmas 18:48 hora canaria; tutiempo.net 19/12 + PyEphem; al este-noreste; 'la más cercana del año') · CIUDAD 448: +7, nombre nuevo, anuncio honesto (no se llega en Año Nuevo, sigue hasta el 15/01), tren 11 con 2 '?', drones '15 ENE', árbol 126 bolas.
+
+- 2026-12-23 (producción automática, solo IG, 2 reels, motor v64): 10:00 CIUDAD 448 +7, primera con el nombre nuevo (6109) · 17:30 APUESTA hora de la superluna en tu ciudad (6101; hermano de LA CITA 19/12 y SUPERLUNA 16/12).
+- CIUDAD (23/12): último N publicado = 448 (6109, 23/12 10:00, ciudad3d.py 441 448 --goal=10000; IGEV01 del 22/12, +7). Árbol 126 bolas (mañana `old=126`). Muñeco '23' = días al 15/01 (mañana '22'). TOWER y ADVENT retirados (eran de Nochevieja). Tren de 11 con meta 450: si se cumple, NO celebrar en el gancho: nueva meta pendiente y algo NUEVO construido. PROMETIDO 24/12: la SUPERLUNA detrás de la ciudad (`SUPERMOON`). Faltan 9.552, 23 días (415/día).
+- 23/12: PROMESAS: el 24/12 la ciudad lleva la superluna detrás. Nada prometido para la apuesta del 24.
 ## Lote 22/12/2026 (dia_20261222.py 6001–6004; ciudad3d.py 6009) — RETO 10.000 día 23, motor v63, voz supertonicR:5
 LAS UVAS DOS VECES (Canarias, Portugal, Reino Unido, Irlanda UTC+0; a la 01:00 peninsular, videollamada; encargo 'a la 1, nuestras uvas') · 3 PREGUNTAS PARA TU ABUELA (Nochebuena de pequeña, mejor regalo, qué receta me enseñas → grábala) · CALCULADORA DEL ANIVERSARIO ((mes×4+13)×25−325+día = mes|día; ejemplo 9 de junio → 609) · 3 INOCENTADAS PARA EL 28 (ojos de juguete en la nevera, fondo de pantalla rota, bol de cereales congelado con la cuchara) · CIUDAD 441: +2, TREN DE 11 con 9 '?', superluna asomando, árbol 119 bolas, casilla 22, muñeco '10', torre 10 días.
 

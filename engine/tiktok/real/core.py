@@ -335,9 +335,14 @@ def quiz(c, t, P, sid, accent):
     return dim
 
 
-def cta(c, t, lt, accent, send=None):
-    s = ease_back(prog(lt, 0, 0.35), 2.2)
+def cta(c, t, lt, accent, send=None, follow=True):
+    """v64 (23/12): follow=False (V['follow']=False) quita el botón SEGUIR: un solo CTA cuando el vídeo pide ENVIAR."""
+    s = ease_back(prog(lt, 0, 0.35), 2.2) if follow else 0
     pulse = 1 + 0.05 * math.sin(t * 8)
+    if not follow:
+        if send:
+            send_pill(c, t, lt, send)
+        return
     c.save()
     c.translate(W / 2, 1180)
     c.scale(s * pulse, s * pulse)
@@ -636,7 +641,7 @@ def make_frame(V, P, scene):
                 quiz(c, t, P, sg["id"], V["accent"])
         sg = seg_at(P, t)
         if sg["id"] == "cta":
-            cta(c, t, t - sg["a"], V["accent"], V.get("send"))
+            cta(c, t, t - sg["a"], V["accent"], V.get("send"), V.get("follow", True))
         c.drawRect(skia.Rect.MakeXYWH(0, 0, W * t / total, 10), fill(V["accent"]))
         watermark(c)
         hook_extras(c, t, V, total)
