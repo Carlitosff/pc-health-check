@@ -12,7 +12,7 @@ from engine import (W, H, FPS, SR, INK, WHITE, CREAM, YELLOW, LIME, PINK, CYAN, 
 import voice
 from scripts import VIDEOS
 
-HANDLE = "@videosparadormir2018"
+HANDLE = "@construimosunaciudad"
 GAP = 0.2
 OUTDIR = "/home/claude/tiktok/out10"
 VX, VY = 590, 930  # centro de la zona visual
