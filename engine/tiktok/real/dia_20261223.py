@@ -99,7 +99,72 @@ V6101 = dict(slug="6101_hora_superluna_tu_ciudad", accent=GOLD, drone=0.02, scen
     dict(id="cta", who="nar", cut=True, say="Mándaselo a quien tienes lejos, y quedad: cuando salga, foto los dos.", cap="Mándaselo a | *QUIEN TIENES LEJOS*"),
 ])
 
-VIDEOS = {"6101": V6101}
+# ============================ 6102 APUESTA B (13:00) · ADAPTACIÓN DEL RADAR: 'Things we're leaving in 2026'
+# Ref: https://www.tiktok.com/@tmcandrewsphotography/video/7719926822984600846 (1,2 M de vistas según Chatfuel 22/12). Se copia la mecánica
+# (rótulo + lista, una cosa por corte, la última es el chiste) con texto y dibujo propios. CTA con persona concreta: 'a quien manda audios de 5 minutos'.
+ITEMS = [("📱", "«AHORA TE CONTESTO»", "s1"), ("💪", "EL GIMNASIO SOLO EN ENERO", "s2"), ("🚗", "«ESTOY APARCANDO»", "s3"), ("🎤", "LOS AUDIOS DE 5 MINUTOS", "s4")]
+
+
+def bin2026(c, t, fill_k, shake=0.0):
+    """v64: papelera con '2026' donde caen las tarjetas."""
+    x0, y0, w, h = 190, 1330, 700, 440
+    dx = 8 * shake * math.sin(t * 40)
+    c.save(); c.translate(dx, 0)
+    path = skia.Path(); path.moveTo(x0, y0); path.lineTo(x0 + w, y0); path.lineTo(x0 + w - 70, y0 + h); path.lineTo(x0 + 70, y0 + h); path.close()
+    c.drawPath(path, fill(0xFF2A3350)); c.drawPath(path, stroke(0xFF4B5680, 8))
+    for i in range(5):
+        xx = x0 + 120 + i * 115; c.drawLine(xx, y0 + 60, xx - 10 + i * 5, y0 + h - 40, stroke(0xFF1C2238, 10))
+    rect(c, x0 - 30, y0 - 40, w + 60, 56, 0xFF4B5680, 20)
+    rect(c, x0 + 150, y0 + 150, w - 300, 130, 0xFFFF2D55, 28)
+    draw_text(c, "2026", W / 2 + dx * 0, y0 + 250, 110, WHITE, shadow=False)
+    for i in range(int(fill_k)):
+        K.emoji(c, ITEMS[i][0], x0 + 170 + i * 120, y0 - 60 + 10 * math.sin(t * 3 + i), 90, rot=-20 + 13 * i)
+    c.restore()
+
+
+def card(c, emo, txt, x, y, s, rot=0.0, a=1.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rect(c, -430, -110, 860, 220, with_alpha(WHITE, a), 36)
+    K.emoji(c, emo, -330, 0, 130, alpha=a)
+    draw_text(c, txt, 60, 22, 58 if len(txt) < 20 else 46, with_alpha(INK, a), shadow=False)
+    c.restore()
+
+
+def s_2026(c, t, P, V):
+    sid, lt, d = seg(P, t); night(c, t)
+    tl = P["tl"]
+    done = sum(1 for e, x, s in ITEMS if t >= tl[s][1] - .35)
+    if sid == "h":
+        bin2026(c, t, 0)
+        card(c, ITEMS[0][0], ITEMS[0][1], W / 2, 1000 + 14 * math.sin(t * 3), 1.0, .03 * math.sin(t * 2))
+        return
+    if sid in ("s1", "s2", "s3", "s4"):
+        i = int(sid[1]) - 1; emo, txt, _ = ITEMS[i]
+        k_in = K.ease_back(clamp(lt / .3), 1.4)
+        drop = clamp((lt - (d - .55)) / .45)
+        y = lerp(1000, 1450, drop * drop); s = lerp(1.0, .35, drop); a = 1 - .6 * drop
+        bin2026(c, t, done, shake=clamp(1 - (lt - d + .1) / .3) if drop >= 1 else 0)
+        draw_text(c, f"Nº {4 - i}", W / 2, 820, 90, GOLD)
+        card(c, emo, txt, W / 2, y + 12 * math.sin(t * 3), k_in * s, .05 * math.sin(t * 2) + .6 * drop, a); return
+    c.save(); c.translate(0, 160); bin2026(c, t, 4); c.restore()
+    K.emoji(c, "🎤", W / 2, 950 + 20 * math.sin(t * 4), 220, rot=10 * math.sin(t * 3))
+    for j in range(3):
+        q = (t * .8 + j / 3) % 1; c.drawCircle(W / 2 + 160 + 90 * q, 900 - 60 * q, 14 * (1 - q) + 4, fill(with_alpha(GOLD, 1 - q)))
+
+
+V6102 = dict(slug="6102_se_queda_en_2026", accent=0xFFFF2D55, drone=0.0, scene=s_2026, mood="luz", music=0.06, voices=K.VOICES,
+             send="A QUIEN MANDA AUDIOS DE 5 MIN", follow=False, rehook=None,
+             sfx=[("s1", "e0", "click", .2), ("s2", "e0", "click", .2), ("s3", "e0", "click", .2), ("s4", "e0", "click", .2)],
+             segs=[
+    dict(id="h", who="nar", say="Cosas que se quedan en dos mil veintiséis.", cap="Se quedan en *2026*", hold=.1),
+    dict(id="s1", who="nar", cut=True, say="Decir ahora te contesto, y no contestar nunca.", cap="*AHORA TE CONTESTO*", hold=.15),
+    dict(id="s2", who="nar", cut=True, say="Apuntarte al gimnasio, y solo ir en enero.", cap="*EL GIMNASIO*", hold=.15),
+    dict(id="s3", who="nar", cut=True, say="Decir que estás aparcando, cuando sales de casa.", cap="*ESTOY APARCANDO*", hold=.15),
+    dict(id="s4", who="nar", cut=True, say="Y la número uno: los audios de cinco minutos.", cap="Los audios de *5 MINUTOS*", hold=.3),
+    dict(id="cta", who="nar", cut=True, say="Mándaselo a quien te manda audios de cinco minutos.", cap="Mándaselo a | *QUIEN TE LOS MANDA*"),
+])
+
+VIDEOS = {"6101": V6101, "6102": V6102}
 OVS = {"6101": ov_lunas}
 no = lambda c, t, P: None
 
