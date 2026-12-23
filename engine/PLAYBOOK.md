@@ -23,7 +23,7 @@
 - **Que se vea CONSTRUIR:** cada edición añade algo concreto y distinto (puerto, estadio, noria, metro, barrio nuevo…).
 - Al nuevo se le explica en una frase: cada seguidor enciende una ventana. CTA: seguir para poner la suya. Cuenta atrás al 15/01 (`CLOCK=dict(falta='9.552', secs=None, label='23 DÍAS')`).
 - **Vecinos con nombre: DESACTIVADO** hasta que Carlos pase nombres (lista vacía). No prometer trozos con nombre ni construir lo que pidan en comentarios; no inventar vecinos.
-- **Capacidad:** la geometría está hecha para 1.000 ventanas (`CIUDAD_CAP`, env). Pendiente: ampliarla a ≥10.000 (instancias, barrios lejanos simplificados) y dejar pensado el salto a 100.000; probar con cifras simuladas SOLO en pruebas.
+- **Capacidad:** `CIUDAD_CAP` (env, por defecto 1.000). Desde el 23/12 la geometría admite ~21.000 ventanas (14 anillos, textura por color); faltan los planos para >1.000. Pendiente: ampliarla a ≥10.000 (instancias, barrios lejanos simplificados) y dejar pensado el salto a 100.000; probar con cifras simuladas SOLO en pruebas.
 - Piezas disponibles en el guion (ver `real/v3d/ciudad.js` y el histórico): `TRAIN` (asientos '?' = los que faltan; `full=True`), `DRONES` (2 líneas de ≤4 caracteres), `SIGN` (neón, línea 1 ≤4 caracteres), `SUPERMOON`, `SNOW`, `SNOWMAN` (cartel), `TREE` (bolas), `NORIA`, `RINK`, `SLEIGH`, `METEORS`, `TOWER` (bola de Nochevieja: ya no se usa), `ADVENT` (ya no se usa), `DREAM` (apagón), `SPOT`, `HITO`.
 
 ## 4. Publicación (Metricool)

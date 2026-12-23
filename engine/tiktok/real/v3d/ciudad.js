@@ -12,6 +12,7 @@ const R=mk(2018);
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const V3=(...a)=>new THREE.Vector3(...a);
 // --- texturas
+const _CC={};function concreteC(base,dark){/* v64: una textura por color (antes una por edificio: con 100+ edificios se disparaba la memoria); clone comparte la imagen */const k=base+dark;if(!_CC[k])_CC[k]=concrete(base,dark);const t=_CC[k].clone();t.needsUpdate=true;return t}
 function concrete(base,dark){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);const q=mk(9);g.fillStyle=dark;for(let i=0;i<220;i++){g.globalAlpha=.05+q()*.18;g.fillRect(q()*256,q()*256,4+q()*26,2+q()*5)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.NearestFilter;return t}
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const d=g.createRadialGradient(64,64,0,64,64,64);d.addColorStop(0,'rgba(255,255,255,1)');d.addColorStop(.25,'rgba(255,255,255,.45)');d.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=d;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 // --- luces
@@ -38,11 +39,12 @@ const FH=.98,CW=.92;
 const SPECS=[[4,13,-4.5,-7,0x2a3358],[3,16,.1,-11,0x303a66],[4,11,4.7,-6,0x262c50],[4,9,-3.0,-.8,0x38324f],[4,J.goal>212?8:99,2.7,-.2,0x3b3f5c],
  [2,19,-3.4,-13,0x34406e],[4,20,9.2,-14,0x2c2a55],[5,15,-14,-16,0x262c52],[5,22,14,-18,0x2c345c],[6,24,0,-22,0x262a50]];
 const blds=[],WIN=[];let cap=0;const crown=[0,1,2];
-for(let i=0;i<SPECS.length*4&&cap<J.goal;i++){const sp=SPECS[i%SPECS.length];const ring=Math.floor(i/SPECS.length);let [cols,floors,x,z,hue]=sp;x*=1+ring*.9;z-=ring*16;floors+=ring*4;
+// v64 (23/12): hasta 14 anillos de barrios (≈21.000 ventanas) para la meta de 10.000; con CIUDAD_CAP ≤1.000 sigue saliendo igual que antes (anillos 0–1).
+for(let i=0;i<SPECS.length*14&&cap<J.goal;i++){const sp=SPECS[i%SPECS.length];const ring=Math.floor(i/SPECS.length);let [cols,floors,x,z,hue]=sp;x*=1+ring*.9;z-=ring*16;floors+=ring*4;
  const left=J.goal-cap,fin=(cols*floors>=left);if(fin)floors=Math.ceil(left/cols);const b={i,cols,floors,x,z,hue,fin,w:cols*CW+.7,h:floors*FH+.8};blds.push(b);
  for(let f=0;f<floors;f++)for(let c=0;c<cols;c++){if(WIN.length>=J.goal)break;WIN.push({b,f,c,x:x+(c-(cols-1)/2)*CW,y:.75+f*FH+.32,z:z+b.w/2+.02,k:i*7+f*3+c});cap++}}
 const LAST=WIN[Math.min(J.n,WIN.length-1)].b;
-for(const b of blds){const m=new THREE.MeshStandardMaterial({map:concrete('#'+b.hue.toString(16).padStart(6,'0'),'#0a0c1c'),roughness:.82});m.map.repeat.set(b.w/3,b.h/3);
+for(const b of blds){const m=new THREE.MeshStandardMaterial({map:concreteC('#'+b.hue.toString(16).padStart(6,'0'),'#0a0c1c'),roughness:.82});m.map.repeat.set(b.w/3,b.h/3);
  const body=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.w),m);body.position.set(b.x,b.h/2,b.z);scene.add(body);
  const trim=new THREE.MeshStandardMaterial({color:0x4a5478,roughness:.6});
  for(let f=0;f<=b.floors;f+=3){const l=new THREE.Mesh(new THREE.BoxGeometry(b.w+.14,.09,b.w+.14),trim);l.position.set(b.x,.42+f*FH,b.z);scene.add(l)}
