@@ -25,7 +25,7 @@
 - Al nuevo se le explica en una frase: cada seguidor enciende una ventana. CTA: seguir para poner la suya. Cuenta atrás al 15/01 (`CLOCK=dict(falta='9.552', secs=None, label='23 DÍAS')`).
 - **Vecinos con nombre: DESACTIVADO** hasta que Carlos pase nombres (lista vacía). No prometer trozos con nombre ni construir lo que pidan en comentarios; no inventar vecinos.
 - **Capacidad:** `CIUDAD_CAP` (env, por defecto 1.000). Desde el 23/12 la geometría admite ~21.000 ventanas (14 anillos, textura por color); faltan los planos para >1.000. Pendiente: ampliarla a ≥10.000 (instancias, barrios lejanos simplificados) y dejar pensado el salto a 100.000; probar con cifras simuladas SOLO en pruebas.
-- Piezas disponibles en el guion (ver `real/v3d/ciudad.js` y el histórico): `TRAIN` (asientos '?' = los que faltan; `full=True`), `DRONES` (2 líneas de ≤4 caracteres), `SIGN` (neón, línea 1 ≤4 caracteres), `SUPERMOON`, `SNOW`, `SNOWMAN` (cartel), `TREE` (bolas), `NORIA`, `RINK`, `SLEIGH`, `METEORS`, `TOWER` (bola de Nochevieja: ya no se usa), `ADVENT` (ya no se usa), `DREAM` (apagón), `SPOT`, `HITO`.
+- Piezas disponibles en el guion (ver `real/v3d/ciudad.js` y el histórico): `BRIDGE` (v65: puente a medias, `n` piezas que faltan, `have` puestas, `tu` segmento en que cae la pieza TÚ, `shots` por segmento), `TRAIN` (asientos '?' = los que faltan; `full=True`), `DRONES` (2 líneas de ≤4 caracteres), `SIGN` (neón, línea 1 ≤4 caracteres), `SUPERMOON`, `SNOW`, `SNOWMAN` (cartel), `TREE` (bolas), `NORIA`, `RINK`, `SLEIGH`, `METEORS`, `TOWER` (bola de Nochevieja: ya no se usa), `ADVENT` (ya no se usa), `DREAM` (apagón), `SPOT`, `HITO`.
 
 ## 4. Publicación (Metricool)
 - `getBrandSettings`: instagramData conectado. Revisa que los reels del día anterior están PUBLISHED (`getScheduledPosts`; un ERROR 'timeout' se reprograma con el mismo `media`). Si hay error de conexión, avisa a Carlos de que reconecte Instagram.
@@ -37,7 +37,9 @@
 - Actualiza `used_topics.md`, `learnings.md` y `virales.md`: seguidores, ganados, ritmo necesario, seguidores/1.000 vistas, y por vídeo su referencia, envíos/1k, tiempo medio y skip. Con una sola muestra es "pista", no "regla". Compara la conversión antes y después del cambio de nombre (22/12).
 - Resumen a Carlos (SendUserMessage, breve): seguidores · ganados ayer · faltan · días · ritmo necesario; seguidores/1.000 vistas (7 días); los 2 vídeos con hora y su referencia; mejor vídeo reciente y por qué; fallos. Lunes: formatos que siguen/mueren y si el ritmo hace realista la meta (sin maquillar); recordar competidores si siguen vacíos. 15/01: balance y recomendación (seguir, cambiar o cerrar).
 
-## 6. Qué funciona y qué está prohibido (a 23/12)
+## 6. Qué funciona y qué está prohibido (a 24/12)
+- **Muertos (dos hermanos fallidos):** cita/luna 'con quien tienes lejos'; el tren de la ciudad.
+- **Calculadora:** viva solo si el resultado es de OTRA persona (cumpleaños 7,6 y aniversario 9,2 envíos/1k); la edad propia dio 0,5.
 - **Funciona:** lo que sirve PARA OTRA PERSONA concreta con un encargo exacto (calculadora del cumpleaños 5.118 vistas/27 envíos; cita de Nochebuena 3.380/28; superluna 39 envíos; aniversario 10 envíos; te adivino un animal 14). La ciudad cuando PIDE algo pendiente.
 - **Da vistas pero no envíos:** adivinar algo tuyo (edad, número 1–31), pruebas en directo (villancico, refranes, sonidos retro).
 - **Prohibido salvo referencia con cifras que lo justifique:** rankings de animales, tests de memoria, lotería, "mándalo al grupo", trucos con la misma respuesta para todos, trabalenguas, relleno navideño.

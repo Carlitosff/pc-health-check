@@ -174,6 +174,11 @@ TOP 5 ¿qué animal es MÁS FUERTE? en veces su peso (hormiga cortadora x50 · h
 - 2026-12-11 (producción automática, solo IG, motor v52, voz supertonicR:5 en todo): 10:00 top 5 ¿qué animal es más fuerte?, 2D, EXPLOTAR (4901) · 11:30 CIUDAD 406 +0, estrellas fugaces (4909) · 13:00 ¿en qué acaba más veces el Gordo?, 2D, EXPLORAR (4902) · 17:30 test de memoria nivel 3, 2D, EXPLOTAR (4903) · 19:30 adivina el país por su silueta, 2D, EXPLORAR (4904).
 
 ## Series abiertas (PRIORIDAD)
+## Lote 24/12/2026 (dia_20261224.py 6201–6202; ciudad3d.py 6209), motor v65, voz supertonicR:5
+- 2026-12-24 (automática, solo IG, 3 reels): 10:00 CIUDAD 448 puente a medias + superluna + trineo (6209) · 13:00 idioma MADRE, nivel nativo: 'haz lo que quieras', 'no hace falta que traigas nada', 'deja, ya lo recojo yo' (6202; adapta 'What languages do you speak?', 720K según Chatfuel) · 17:30 número de pie con la calculadora sin que se entere: (pie·50+1013)·2 − año (6201; hermano del aniversario). OJO: la constante 1013 da los años cumplidos en 2026.
+- CIUDAD (24/12): último N publicado = 448 (6209, ciudad3d.py 448 448; IGEV01 23/12, +0). PUENTE: n=12 para 460. Mañana `have` = ganados desde 448 y pedir las que queden; no repetir el mismo plano: si el puente sigue igual, cambiar de pieza (estadio, puerto) y dejar el puente al fondo. Árbol 126 bolas.
+- 24/12: PROMESAS: ninguna nueva. Superluna detrás de la ciudad: CUMPLIDA. Tren y cita de la luna: MUERTOS.
+
 ## Lote 23/12/2026 (dia_20261223.py 6101; ciudad3d.py 6109) — @construimosunaciudad día 1 (meta 10.000 antes del 15/01), motor v64, voz supertonicR:5
 PANEL DE SALIDAS DE LA SUPERLUNA (salida de la Luna el 24/12: Barcelona 17:50, Palma 17:55, Zaragoza 18:02, Bilbao 18:04, Valencia 18:08, Madrid 18:19, A Coruña 18:26, Málaga 18:35, Sevilla 18:40, Las Palmas 18:48 hora canaria; tutiempo.net 19/12 + PyEphem; al este-noreste; 'la más cercana del año') · CIUDAD 448: +7, nombre nuevo, anuncio honesto (no se llega en Año Nuevo, sigue hasta el 15/01), tren 11 con 2 '?', drones '15 ENE', árbol 126 bolas.
 

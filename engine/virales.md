@@ -18,3 +18,23 @@ Fuentes leídas: Chatfuel 'Instagram Reels Trends This Week' (actualizado 22/12/
 - Antes/después de la ciudad estilo 'Sofía/Estrella' (ref. 1) · 2/3/5/3 = 13.
 - 'Cosas que dejamos en 2026' (ref. 2) · 2/2/4/4 = 12.
 - '¿A dónde se fue tu dinero en Navidad?' (ref. 3) · 3/2/4/3 = 12.
+
+## 24/12/2026
+Fuentes leídas: Chatfuel (actualizado 22/12, resto de entradas), NewEngen (18/12, sin enlaces ni cifras), Lightreel (19/12, cifras sin enlace), SocialPilot (14/12, solo recuentos de audio), tiqfun (04/12, sin cifras). Búsquedas de 'cada seguidor añade algo' (3, extended): NINGUNA referencia con cifra comprobable. Competencia en Metricool: vacía. 19 llamadas web.
+
+1. **'What languages do you speak?'** · https://www.instagram.com/reel/DgMvJmnTlip/ (@miraagile) · detectado 26/11, sigue creciendo el 22/12 · 720.000 vistas; audio en ~15.000 reels (Chatfuel) · gancho: la pregunta como rótulo · estructura: 'idiomas' inventados, cada uno con su nivel ('Always right, C2') · se envía porque reconoces a alguien en la lista · ADAPTABLE: sí, solo texto; audio con licencia, no se usa · USADO: 6202 (24/12 13:00), idioma MADRE.
+2. **La tarta de logros de 2026** · https://www.tiktok.com/@megg_allred/video/7717120533459946782 · 09/12/2026 · 558.000 vistas (Chatfuel) · gancho: tarta sin nada y una vela por logro · estructura: una vela por frase; último plano con todas encendidas · se guarda y se copia · ADAPTABLE: sí, dibujada; encaja con la ciudad (cada luz = algo). Candidata 29–31/12.
+3. **'If you don't fail, you're not even trying'** · https://www.instagram.com/reel/DgqXwCZBne-/ (@sea_atlas) · detectado 18/12 · 315.000 vistas; audio en ~11.000 reels (Chatfuel) · gancho: palabras de un discurso de 2 a 4 en pantalla · estructura: 5–6 planos de trabajo que sale mal y el resultado final en la última frase · ADAPTABLE: la mecánica (la ciudad que se cae y se levanta), sin el audio.
+4. **'I feel like I haven't done much this year'** · https://www.instagram.com/reel/DfpTceUIIjT/ (@saniyafarrukh) · detectado 20/11, creciendo el 22/12 · 1,5 M de vistas; audio en 303.000 reels (Chatfuel) · gancho: la queja como rótulo · estructura: 12 planos, un mes en cada uno; empieza en queja y acaba en resumen bueno · ADAPTABLE: a medias (vive de imágenes propias).
+5. **'Then and now'** · https://www.tiktok.com/@saban.the.shepard/video/7706575714291666207 · detectado semana del 17/11, cerca del pico el 22/12 · 5,6 M de vistas (Chatfuel) · gancho: foto antigua · estructura: corte seco al mismo sitio hoy, años en pantalla · ADAPTABLE: sí con la ciudad (113 ventanas el 01/11 → hoy), sin su audio con licencia; ojo, celebra: abrir pidiendo.
+
+### Ideas del día, puntuación a/b/c/d (1–5)
+- NÚMERO DE PIE con la calculadora sin que se entere (hermano del aniversario, 9,2 envíos/1k) · 5/5/4/5 = **19 → 17:30**.
+- IDIOMA MADRE (ref. 1) · 5/3/5/4 = **17 → 13:00**.
+- Tarta de logros de 2026 (ref. 2) · 3/3/4/4 = 14.
+- Recordatorio de la cita con la superluna a las 21:00 · 4/4/4/1 = 13 (sus dos hermanos ya fallaron).
+- Ciudad antes/ahora (ref. 5) · 2/2/5/4 = 13.
+
+### Cuentas parecidas para Competidores (pendiente de llegar a 10)
+Comprobadas (Wikipedia, con usuario de Instagram): @depthsofwikipedia (curiosidades, inglés, 1,6 M) · @dudewithsign (una idea repetida, inglés, 8 M en oct-2023).
+Vistas, pero SIN usuario de Instagram confirmado, no proponer aún: Jorge Luengo (magia, España), Petr Zemskov (acertijos y magia matemática), Presh Talwalkar/MindYourDecisions, Cristian Apaza Coro (trucos de mates, español), @codestianbuilds (TikTok, Minecraft).
