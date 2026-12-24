@@ -39,7 +39,7 @@
 
 ## 6. Qué funciona y qué está prohibido (a 24/12)
 - **Muertos (dos hermanos fallidos):** cita/luna 'con quien tienes lejos'; el tren de la ciudad.
-- **Calculadora:** viva solo si el resultado es de OTRA persona (cumpleaños 7,6 y aniversario 9,2 envíos/1k); la edad propia dio 0,5.
+- **Calculadora:** viva solo si el resultado es de OTRA persona (cumpleaños 7,6 y aniversario 9,2 envíos/1k); la edad propia dio 0,9.
 - **Funciona:** lo que sirve PARA OTRA PERSONA concreta con un encargo exacto (calculadora del cumpleaños 5.118 vistas/27 envíos; cita de Nochebuena 3.380/28; superluna 39 envíos; aniversario 10 envíos; te adivino un animal 14). La ciudad cuando PIDE algo pendiente.
 - **Da vistas pero no envíos:** adivinar algo tuyo (edad, número 1–31), pruebas en directo (villancico, refranes, sonidos retro).
 - **Prohibido salvo referencia con cifras que lo justifique:** rankings de animales, tests de memoria, lotería, "mándalo al grupo", trucos con la misma respuesta para todos, trabalenguas, relleno navideño.
