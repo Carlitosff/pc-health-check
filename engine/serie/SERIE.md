@@ -75,3 +75,24 @@ Cada seguidor nuevo es un tablón (o la pieza que toque) para Paco. Usar SOLO la
 Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3,3 envíos por 1.000 de alcance, mediana 1.270 vistas, ~0,8 seguidores por 1.000 vistas. No juzgar antes de 24 h.
 - CAP. 1 (medido el 25/12 a las ~7:00, solo 11 h publicado, PROVISIONAL): 1.745 vistas, 1.440 de alcance, 38 me gusta, 0 comentarios, 0 envíos, 2 guardados, tiempo medio 14,6 s de 27,8 (53 %), skip 27,3 %, view rate 72,7 %. Pista (no regla): menos skip y más tiempo medio que la referencia, pero cero envíos.
 - Seguidores: 448 (23/12) → 450 (24/12).
+
+## Gags y trucos sueltos (engine/serie/sueltos) — desde el 25/12
+### Ya usados (no repetir en 14 días)
+- 25/12 GAG "Los táperes de la abuela" (17:45, 18,4 s): Paco quiere irse, la abuela le apila táperes en el casco (croquetas, canelones, "por si acaso" y la sopa sin tapa), no cabe por la puerta, sale abierto de piernas, la abuela le lanza el pan y se cae todo; se queda a cenar con el cuenco de sombrero. "Y al irse..." enlaza con el principio (bucle). CTA: pásaselo a tu madre.
+- 25/12 TRUCO "La croqueta imposible" (22:15, 24,4 s): talones a la pared, piernas rectas, coger algo a 30 cm sin caerse. Fuente: Scientific American / Science Buddies, "Balancing challenges". Paco y el conductor se caen, Paco tira la pared (la ventana le pasa por encima) y era la del baño del pescador. CTA: mándaselo a tu cuñado.
+- Trucos anteriores (calculadora y mentalismo, del 18 al 24/12): animal, regalo, cumpleaños, edad y hermanos, aniversario, tarjetas 1-31, número de pie. Ver used_topics.md.
+
+### Cómo se hacen (más rápido que un capítulo: ~35 min los dos)
+- `sueltos/base`: base.js (motor, `mkPaco/mkAbu/mkDri/mkPes`, `hinge(P)` = torso que se dobla por la cadera con `P.up`, `reset`, `croq`, `steamUp`, `shotOf`), subs.js, comp.js (`base2d`, `pill`, `firma`), voz.py (lee guion.json), sfx.py (efectos + `music()` + `finish()`), qa.sh (hoja a 2 fps, volumen y Whisper).
+- Copiar `sueltos/` a /home/claude/s (carpetas base y nombre), en la del vídeo `ln -sfn /home/claude/tiktok/real/v3d/node_modules node_modules`. Orden: guion.json → `python3 ../base/voz.py` → escena.js (un solo archivo) → `bash prev.sh 0 1.2 ...` → `python3 son.py` → `bash render.sh <fotogramas> salida.mp4` → `bash ../base/qa.sh salida.mp4`. Render: 6-8 min cada uno.
+- Decorados reutilizables: comedor de la abuela con nevera, árbol, mesa y puerta (tapers); casa naranja de día con pared que cae, baño con bañera y cortina, calle con edificios (croqueta).
+- A `hinge` no se le puede hacer `P.head.position.set(0,3,0)`: la cabeza cuelga de `P.up`.
+
+### Errores nuevos
+- raw.githubusercontent guarda el 404 varios minutos si se mira la URL antes de que el push entre. Usar la URL con el SHA del commit (`/pc-health-check/<sha>/archivo.mp4`): responde al momento.
+- Un interior sin techo deja ver el cielo: poner techo y vigas (sin sombra).
+- Un golpe contra el dintel no se ve desde fuera: ayudarse de estrellas, sacudida y sonido.
+- Dos sesiones pueden subir a la vez a media-tmp: `git pull --rebase` antes de cada push.
+
+## Métricas por tipo de vídeo
+- 25/12, 16:00: seguidores 450 (24/12, +2). Metricool aún devolvía los datos de la mañana para los reels del 24/12 (<24 h, provisional): capítulo 1.745 vistas, 14,6 s, 0 envíos; truco del pie 3.729 vistas, 12,6 s, 14 envíos (4,9 por 1.000 de alcance). Pista, no regla. El gag suelto en 3D se estrena hoy: sin datos.
