@@ -8,6 +8,11 @@ No se le envían los vídeos a Carlos: solo un resumen breve.
 ## Qué es
 Mini serie de comedia y tensión en 3D. Paco (obrero: casco amarillo, bigote, bufanda roja, chaleco) construye la ciudad y cada día le cae un lío. Carlos rechazó los vídeos anteriores porque "no me los trago, me falta chicha": prohibidas las diapositivas, tarjetas, emojis sueltos y la voz leyendo sobre un fondo.
 
+## Subtítulos completos (Carlos, 25/12) — OBLIGATORIOS en los 3 vídeos
+- TODO lo que dice la voz va escrito, literal y sincronizado, en bloques de 2-4 palabras con la palabra que suena en amarillo. Ya no valen los rótulos que resumen (`capt`/`capAt`/`cap()`: no usarlos).
+- Lo hace solo `cap02/subs.js`: lee `text` y `tl` de tl.json y se pinta con `subs(t, capY)` en part3.js. `capY` = altura por frase (1450-1640). `mk.sh` ya lo incluye.
+- Comprobar en la hoja de pruebas que no tapan caras ni el botón de seguir y que se leen todas las frases.
+
 ## Personajes
 - PACO: valiente, bruto e ingenioso; arregla todo con lo primero que pilla. No habla; se le lee en la cara.
 - ABUELA CARMEN: serena pase lo que pase, siempre con la cazuela de croquetas. Es el contrapunto cómico.
