@@ -1,5 +1,9 @@
 # SERIE "PACO Y LA CIUDAD" — biblia y manual (desde 24/12/2026)
-Carlos validó el capítulo 1 el 24/12: sustituye a los 3 reels diarios. Un capítulo al día.
+Carlos validó el capítulo 1 el 24/12. Desde el 26/12 (orden de Carlos del 25/12) son 3 VÍDEOS AL DÍA, mínimo 2, todos en este estilo 3D:
+- 13:00 gag suelto (12-18 s, se entiende sin la serie).
+- 17:30 truco o reto para otra persona, contado por los personajes en escena (15-25 s).
+- 20:15 capítulo de la serie (20-30 s).
+No se le envían los vídeos a Carlos: solo un resumen breve.
 
 ## Qué es
 Mini serie de comedia y tensión en 3D. Paco (obrero: casco amarillo, bigote, bufanda roja, chaleco) construye la ciudad y cada día le cae un lío. Carlos rechazó los vídeos anteriores porque "no me los trago, me falta chicha": prohibidas las diapositivas, tarjetas, emojis sueltos y la voz leyendo sobre un fondo.
