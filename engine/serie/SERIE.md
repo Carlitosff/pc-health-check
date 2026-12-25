@@ -39,4 +39,30 @@ Cada seguidor nuevo es un tablón (o la pieza que toque) para Paco. Usar SOLO la
 
 ## Continuidad
 - CAP. 1 (24/12, 20:15): Nochebuena. El autobús 24 va sin frenos hacia un puente roto. Paco pone 2 tablones, el sofá y el árbol; falta 1 pieza y se tumba él de puente. Corte con el autobús a 0,1 s. PROMESA: "Mañana, el final".
-- CAP. 2 (25/12): OBLIGATORIO enseñar si Paco aguanta, en los primeros 10 s. Todos salen bien.
+- CAP. 2 (25/12, 20:15, 29,5 s, 21 planos): "La noria". Paco aguanta el peso, el autobús frena en una montaña de nieve, no se cae ni una croqueta y todos cenan en la plaza (promesa del cap. 1 cumplida en 9,6 s). Paco monta una noria de celebración, le sobra un tornillo y la noria se suelta con la abuela y el conductor dentro. Rompe la valla de Paco; él se mete dentro y la frena corriendo al revés como un hámster; la abuela le ofrece una croqueta, se distrae, la noria arranca, se acaba la calle, salta por la rampa y vuela sobre el mar con Paco colgado (y la croqueta en la mano). Corte: cae hacia el barco de un pescador que mira hacia arriba. PIEZA: un tornillo. PROMESA: "Mañana, el aterrizaje".
+- CAP. 3 (26/12): OBLIGATORIO enseñar dónde y cómo cae la noria en los primeros 8-10 s (Paco, la abuela Carmen, el conductor, los pasajeros y el pescador, todos bien). Después, lío NUEVO en otro escenario (el puerto o el mar está ya a mano) sin repetir "cosa gigante que rueda" ni el puente.
+
+## Personajes y decorados añadidos
+- EL PESCADOR (cap. 2): chubasquero amarillo, barba blanca, calma total hasta que le cae algo encima.
+- Decorado del cap. 2 en `cap02/part2.js`: plaza con ayuntamiento, calle de casas de colores (z 0..236), noria con 6 cabinas, valla que se rompe, rampa, mar con olas, barco. Reutilizable.
+
+## Manual: novedades del cap. 2
+- El capítulo se monta por trozos: `head.js` (escena y personajes comunes; `mkPaco()`, `mkAbu()`, `mkDri()` crean copias), `part2.js` (decorado, línea de tiempo y cámaras del capítulo), `cap.js` (subtítulo) y `part3.js` (composición 2D). `bash mk.sh` los une en ep2.js. Para un capítulo nuevo: copiar la carpeta y reescribir sobre todo part2.js, voz.py y los eventos de son.py.
+- `bash prev.sh 0 1.2 3.4 ...` genera sheet.jpg con esos instantes (1 s por fotograma). Es la forma rápida de ajustar cámaras: 3 rondas bastaron.
+- Dos mundos en grupos (`B` puente, `C2` ciudad) y se enseña solo uno.
+- Render de 885 fotogramas con 2 procesos: 7,5 min. Si se corrige un plano, renderizar solo ese tramo y empalmarlo con `trim` + `concat` en ffmpeg.
+- Con crf 17 el vídeo salió en 56 MB: codificación final a `-b:v 10500k -maxrate 16M` (39,5 MB).
+- son.py podía pasarse del máximo de int16: ahora normaliza a 0,95.
+
+## Errores vistos en el cap. 2 (ya corregidos)
+- Casas, coches y farolas tapaban cámaras laterales: el lado derecho de la calle (`HX`) se oculta en esos planos y los `props` a menos de 7,5 m también.
+- Los listones y radios de la noria tapaban la cara de Paco y de la abuela: se ocultan solo los que quedan entre la cámara y el personaje.
+- Saltos de continuidad: el autobús estaba pegado en un plano y lejos en el siguiente. Comprobar la distancia entre planos seguidos.
+- Las velas con halo aditivo quemaban la mesa: halo ≤ 1,0 y opacidad ≤ ,5.
+- El subtítulo tapa bocas con facilidad: `capY` permite una altura por frase (1450-1640).
+- Whisper confunde "valla" con "bala" y "la frena" con "la frec": son fallos suyos con frases cortas; los subtítulos lo aclaran.
+
+## Métricas por capítulo
+Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3,3 envíos por 1.000 de alcance, mediana 1.270 vistas, ~0,8 seguidores por 1.000 vistas. No juzgar antes de 24 h.
+- CAP. 1 (medido el 25/12 a las ~7:00, solo 11 h publicado, PROVISIONAL): 1.745 vistas, 1.440 de alcance, 38 me gusta, 0 comentarios, 0 envíos, 2 guardados, tiempo medio 14,6 s de 27,8 (53 %), skip 27,3 %, view rate 72,7 %. Pista (no regla): menos skip y más tiempo medio que la referencia, pero cero envíos.
+- Seguidores: 448 (23/12) → 450 (24/12).
