@@ -444,3 +444,5 @@ vídeo mudo que 'suena' (vEAR: Fassnidge y Freeman, City University of London, C
 - 2026-11-12 (producción automática, solo IG, motor v23, voz supertonic:4): 10:00 ¿este sonido sube o baja? Shepard (2001) · 11:30 SIN CIUDAD (313 = 313) · 13:00 ¿hacia dónde cae el balancín? (2002) · 17:30 mito 8 arañas al año, 3D (2003) · 19:30 ¿y si la Tierra se acerca al Sol? Parte 9, 3D (2004).
 
 - 2026-12-25 (extra, solo IG, 3D): 17:45 gag LOS TÁPERES DE LA ABUELA · 22:15 truco LA CROQUETA IMPOSIBLE (talones a la pared, 30 cm, piernas rectas; Scientific American).
+
+- 2026-12-26 (solo IG, 3D): 13:00 gag APARCAR DE OÍDO (el cuñado) · 17:30 truco EL TELÉFONO DEL PESCADOR (calculadora: el móvil entero) · 20:15 cap. 3 LA ISLA (ballena).
