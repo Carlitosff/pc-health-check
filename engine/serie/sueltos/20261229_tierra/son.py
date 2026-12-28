@@ -1,0 +1,18 @@
+exec(open('../base/sfx.py').read())
+C,BRK,VOL,PAS,CAE=[E[k] for k in('cuts','BRK','VOL','PAS','CAE')];TL=J['tl'];END=J['total']
+for c in C[1:]:add(fx,c-.18,whoosh(.36),.08)
+def viento(a,b,v,lo=300,hi=2600):
+    t=T(b-a);add(fx,a,bp(noise(b-a),lo,hi)*(.65+.35*np.sin(2*np.pi*.9*t))*np.minimum(1,t/.15)*np.minimum(1,(b-a-t)/.12),v)
+mel(.02,(48,55,60),.12,.10);t=T(BRK);add(mu,0,np.sin(2*np.pi*55*t)*np.minimum(1,t/.2),.18)
+t=T(.75);add(fx,BRK,bp(noise(.75),1800,5200)*np.sin(2*np.pi*(1500-700*t)*t)*np.exp(-t*3),.45);add(fx,BRK,boom(60,.9),.85);add(fx,BRK,boom(140,.25),.5)
+add(fx,VOL-.35,sl(250,700,.35,2),.12);add(fx,VOL,sl(500,2400,.4,2),.16);add(fx,VOL,boom(90,.4),.5)
+viento(C[2],C[5],.06);add(fx,TL['c'][0]+.35,bell(hz(84),.7),.10)
+t=T(C[4]-C[3]);add(fx,C[3],bp(np.sign(np.sin(2*np.pi*88*t))+rg.standard_normal(len(t)),70,420)*np.minimum(1,t/.2),.035);add(fx,PAS-.45,sl(600,1900,.5,2),.12);add(fx,PAS,bell(1568,.7),.09)
+add(fx,C[4]+.5,moo(.9),.22);add(fx,C[4]+.15,boom(120,.25),.4)
+for i in range(2):add(fx,C[4]+.25+i*.28,np.tanh(2*(np.sin(2*np.pi*392*T(.2))+np.sin(2*np.pi*494*T(.2))))*np.minimum(1,(.2-T(.2))/.03),.05)
+viento(C[4]+1.0,C[5],.16,80,900);add(fx,C[5]-.35,splash(.9),.25)
+viento(C[5],END,.035,500,1500);mel(C[5]+.15,(84,79,76,72),.22,.07);add(fx,C[5]+.35,bell(hz(88),1.2),.08)
+add(fx,CAE-.45,sl(2200,500,.45,2),.16);add(fx,CAE,boom(70,.6),.9);t=T(.6);add(fx,CAE,bp(noise(.6),300,2500)*np.exp(-t*7),.35)
+add(fx,CAE+.35,boing(.7),.09);wah(CAE+.75,(330,311,294),.05)
+music(150,[(C[2],C[5]-.05)],[0,7,12,7,3,7,12,7],[45,41,43,40],.5);music(100,[(C[5]+.5,CAE-.4),(CAE+1.0,END)],[0,4,7,4,9,7,4,7],[48,53,50,43],.6)
+finish()

@@ -171,7 +171,11 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - "La cita de la churrera" (24,8 s, `sueltos/20261229_cita`): día × 5, + 4, × 20, + hora (0-23), − 80 = día y hora (3121 = el 31 a las 21). Comprobado para todos los días y horas. Paco cena en Nochevieja con la churrera y la abuela se apunta. Cuenta como truco usado, pareja usada y decorado usado (plaza con churrería): el B del 29/12 debe llevar OTRO truco, otra pareja y otro decorado.
 - Decorado nuevo: mesa de Nochevieja con uvas, copas, gorros de fiesta y fuegos artificiales.
 
-## Vídeos extra pedidos por Carlos (29/12, los sube ÉL a mano; no programarlos ni repetir tema en 14 días)
+## Vídeos extra pedidos por Carlos (publicados por Metricool la madrugada del 29/12: 00:45 sueldo, 01:30 Tierra, 02:15 wombat). NO son los 3 del día: el 29/12 hay que hacer igualmente los de las 13:00, 17:30 y 20:15. No repetir tema en 14 días ni medirlos antes de 24 h (salieron de madrugada: compararlos con cuidado)
 - TRUCO "El sueldo de Paco": sueldo × 2, + 5, × 50, + edad, − 250 = sueldo y edad (1242 = 12 croquetas y 42 años). Obra de día, cuñado, abuela.
 - "¿Y si la Tierra frenara de golpe?": 1.280 km/h a la latitud de España, avión, ola, abuela en el polo.
 - "¿Sabías que hay un animal que hace caca en cubos?": el wombat; Paco hace ladrillos con ellos.
+- Reutilizable: obra de día y mesa con nómina (`20261229_sueldo/dec.js` va dentro de escena.js), cuñado; Tierra con textura (`tex.jpg`, film.mjs sirve .jpg), ciudad que pasa volando, avión, ola, vaca voladora, polo con oso (`20261229_tierra`); wombat `mkWom()`, desierto australiano, carretilla, casa de cubos (`20261229_wombat`).
+- Errores: el viento y el avión tapaban la voz aunque la media voz/fondo fuera de 11 dB. Pasar Whisper SIEMPRE sobre el mp4 final y comparar con el guion frase a frase; ruido continuo ≤ ,06. Al volar tumbado, `P.g.position` son los pies: la cabeza queda ~3,5 a la derecha.
+- Para rehacer solo unas frases: mini guion con `cb/locutar.py`, unir las claves `k_` en el npz y montar con voz.py.
+- Con menos tiempo: el vídeo se ensaya con un tl.json aproximado mientras se genera la voz.
