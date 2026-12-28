@@ -159,8 +159,13 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 26/12, 6:40. Seguidores 449 (25/12, −1). Medidos con 34-38 h: CAP. 1 1.777 vistas, 14,5 s, skip 27,9 %, 0 envíos · truco del pie 4.589 vistas, 12,6 s, skip 38,7 %, 16 envíos (4,5 por 1.000 de alcance), 33 guardados. Con menos de 14 h (PROVISIONAL): CAP. 2 1.856 vistas, 14,5 s de 29,5, skip 28,1 %, 0 envíos · gag táperes 1.988 vistas, 9,5 s de 18,4, skip 39,4 %, 0 envíos · croqueta imposible 1.580 vistas, 10,4 s de 24,4, skip 32,3 %, 0 envíos. Pistas: los capítulos retienen (skip 28 %) pero no se envían; solo la calculadora con un resultado de la otra persona se envía (pie 16, aniversario 16, cumpleaños 27). El reto físico no se envió. Ninguno trae seguidores todavía.
 - 25/12, 16:00: seguidores 450 (24/12, +2). Metricool aún devolvía los datos de la mañana para los reels del 24/12 (<24 h, provisional): capítulo 1.745 vistas, 14,6 s, 0 envíos; truco del pie 3.729 vistas, 12,6 s, 14 envíos (4,9 por 1.000 de alcance). Pista, no regla. El gag suelto en 3D se estrena hoy: sin datos.
 
-## VOZ: ritmo constante (28/12/2026, queja de Carlos: "acento portugués", palabras raras, unas veces rápido y otras lento)
-- Medido en 4 vídeos (26 y 28/12): entre 4,6 y 8,1 sílabas/s según la frase. `base/voz.py` usa ahora `tts2/ritmo.py`: 5 tomas por frase, Whisper elige la que mejor se entiende y todas quedan a ~6,6 sílabas/s. Tarda 1,5-2 min por vídeo.
-- NO vuelvas a `_synth_cached` directo en los guiones. "Voz supertonicR:5" en el prompt significa `VOZ="supertonicR:5"` en `base/voz.py`, con este ritmo.
-- Si sale "REVISAR", reescribe la frase con más palabras (las de 2-4 palabras son las que peor pronuncia) y repite. Las exclamaciones de una palabra pueden ir más lentas.
-- El ACENTO no lo arregla esto: Supertonic es multilingüe (Whisper oye "Senamos" por "Cenamos"). Carlos tiene muestras para elegir entre esta voz y dos castellanas (Piper davefx y sharvard). Hasta que elija, no cambies de voz.
+## VOZ: Chatterbox castellano (28/12/2026, pedida por Carlos)
+- Voz de todos los vídeos: `VOZ="chatterbox:viva"` en `base/voz.py` (Chatterbox Multilingual es-ES, licencia MIT, locutor "dave" de Nabu Casa, CC0). Motivo: Supertonic sonaba con acento raro e iba de 4,6 a 8,1 sílabas/s según la frase.
+- `cb/locutar.py`: hasta 3 tomas por frase, Whisper elige y el ritmo queda a ~6,6 sílabas/s. 5-9 min por guion en esta máquina. No lanzarlo a la vez que un render (7 GB de memoria).
+- Si falla, el vídeo entero sale con Supertonic (`supertonicR:5` con `tts2/ritmo.py`) y se imprime AVISO. Hugging Face está permitido desde el 28/12.
+- Whisper escribe "Nacevija" o "mandáselo": son fallos suyos con palabras raras, los subtítulos lo aclaran.
+- Al medir, separar los vídeos con Supertonic (hasta el 28/12) de los de Chatterbox.
+
+## Vídeo extra entregado a Carlos (29/12, lo sube ÉL a mano; no programarlo ni repetirlo)
+- "La cita de la churrera" (24,8 s, `sueltos/20261229_cita`): día × 5, + 4, × 20, + hora (0-23), − 80 = día y hora (3121 = el 31 a las 21). Comprobado para todos los días y horas. Paco cena en Nochevieja con la churrera y la abuela se apunta. Cuenta como truco usado, pareja usada y decorado usado (plaza con churrería): el B del 29/12 debe llevar OTRO truco, otra pareja y otro decorado.
+- Decorado nuevo: mesa de Nochevieja con uvas, copas, gorros de fiesta y fuegos artificiales.
