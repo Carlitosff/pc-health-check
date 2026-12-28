@@ -29,3 +29,5 @@ ST=sherpa-onnx-supertonic-3-tts-int8-2026-05-11
 [ -f $ST/vector_estimator.int8.onnx ] || { curl -sfL -o $ST.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$ST.tar.bz2 && tar xjf $ST.tar.bz2 && rm $ST.tar.bz2; } || echo "aviso: Supertonic no descargado, se usará Kokoro"
 # Whisper para revisar la locución sin oírla (tts2/check_voice.py)
 [ -f sherpa-onnx-whisper-base/base-encoder.int8.onnx ] || { curl -sfL -o wb.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2 && tar xjf wb.tar.bz2 && rm wb.tar.bz2; } || echo "aviso: Whisper no descargado, sin control de voz"
+# v50 voz (28/12, pedida por Carlos): Chatterbox castellano. Si no se puede instalar, base/voz.py vuelve a Supertonic y lo avisa.
+bash "$R/cb/setup_cb.sh" || echo "AVISO: Chatterbox no instalado, se usará Supertonic"
