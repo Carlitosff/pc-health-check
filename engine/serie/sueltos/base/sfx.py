@@ -44,3 +44,15 @@ def finish():
     x=vo+(fx*1.0+mu*1.35)*duck;x=np.tanh(x*1.15)/np.tanh(1.15);x[-int(.08*SR):]*=np.linspace(1,0,int(.08*SR))
     x*=.95/np.abs(x).max()
     wavfile.write('mix.wav',SR,(np.stack([x,x],1)*32000).astype('int16'));print('ok',np.abs(x).max(),'voz/fondo dB',20*np.log10(np.std(vo[env>.05])/np.std(((fx+mu*1.35)*duck)[env>.05])))
+def moo(d=.9,f=118):
+    t=T(d);p=f*(1+.18*np.sin(np.pi*t/d));ph=np.cumsum(p)/SR;w=2*(ph%1)-1
+    return (bp(w,220,700)+.5*bp(w,900,1500))*np.minimum(1,t/.08)*np.minimum(1,(d-t)/.25)
+def boing(d=.8,f=260):
+    t=T(d);return np.sin(2*np.pi*np.cumsum(f+f*.45*np.sin(2*np.pi*12*t)*np.exp(-t*2))/SR)*np.exp(-t*4)
+def splash(d=.9):
+    t=T(d);return bp(noise(d),500,6500)*np.exp(-t*4.5)
+def mel(t0,ms,st=.08,v=.11):
+    for i,m in enumerate(ms):add(mu,t0+i*st,bell(hz(m),1.0),v)
+def wah(t0,ms=(311,294,277),v=.09):
+    for i,f in enumerate(ms):
+        t=T(.28);add(mu,t0+i*.2,np.tanh(2*np.sin(2*np.pi*f*t))*np.exp(-t*3.5)*np.minimum(1,t/.02),v)

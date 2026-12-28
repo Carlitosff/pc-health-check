@@ -1,8 +1,9 @@
 # SERIE "PACO Y LA CIUDAD" — biblia y manual (desde 24/12/2026)
 Carlos validó el capítulo 1 el 24/12. Desde el 26/12 (orden de Carlos del 25/12) son 3 VÍDEOS AL DÍA, mínimo 2, todos en este estilo 3D:
-- 13:00 gag suelto (12-18 s, se entiende sin la serie).
-- 17:30 truco o reto para otra persona, contado por los personajes en escena (15-25 s).
-- 20:15 capítulo de la serie (20-30 s).
+REPARTO DESDE EL 28/12 (orden de Carlos del 27/12; anula gag + truco + capítulo):
+- 13:00 A: truco SIN calculadora (15-22 s). CTA hablado: seguir por el truco de mañana.
+- 17:30 B: truco estrella de calculadora con historia (18-24 s). CTA hablado: mandárselo a alguien concreto.
+- 20:15 C: vídeo de seguidores "¿Y si...?" (15-25 s) con Paco, la abuela y la ciudad. Los líos de Paco se integran aquí; ya no hay capítulo aparte.
 No se le envían los vídeos a Carlos: solo un resumen breve.
 
 ## Qué es
@@ -51,7 +52,18 @@ Cada seguidor nuevo es un tablón (o la pieza que toque) para Paco. Usar SOLO la
 - CAP. 2 (25/12, 20:15, 29,5 s, 21 planos): "La noria". Paco aguanta el peso, el autobús frena en una montaña de nieve, no se cae ni una croqueta y todos cenan en la plaza (promesa del cap. 1 cumplida en 9,6 s). Paco monta una noria de celebración, le sobra un tornillo y la noria se suelta con la abuela y el conductor dentro. Rompe la valla de Paco; él se mete dentro y la frena corriendo al revés como un hámster; la abuela le ofrece una croqueta, se distrae, la noria arranca, se acaba la calle, salta por la rampa y vuela sobre el mar con Paco colgado (y la croqueta en la mano). Corte: cae hacia el barco de un pescador que mira hacia arriba. PIEZA: un tornillo. PROMESA: "Mañana, el aterrizaje".
 - CAP. 3 (26/12, 20:15, 28,3 s, 16 planos): "La isla". La noria cae de pie justo detrás del barco del pescador y encaja: queda un barco de vapor con noria de rueda (promesa cumplida en 3 s, todos bien a los 7,9 s; Paco cae en brazos del pescador). Al amanecer paran a desayunar en una isla; huele a croquetas, la isla abre un ojo y es una BALLENA. Paco le da una croqueta con la caña, le encanta (el conductor acaba encima del chorro), quiere toda la cazuela y la engancha con la lengua. La abuela no la suelta; Paco y el conductor tiran de ella; la palmera se parte. Corte: resbalan hacia la boca. PIEZA: un flotador. PROMESA: "Mañana, abuela contra ballena".
 - CAP. 4 (27/12, 20:15, 26,9 s, 16 planos): "El ascensor". La abuela mira fijo a la ballena, la ballena suelta la cazuela, llora y pide perdón (promesa cumplida a los 6 s). La ballena los acerca a tierra. La abuela vive en el piso 30 y el ascensor no funciona; Paco encaja una cuchara de palo en el botón de subir y el de BAJAR sale volando. El ascensor pasa el 10, el 20 y el 30 (se ve al pescador y a la churrera), revienta la azotea y queda colgado de la antena. La abuela le da una croqueta a Paco. Corte: la antena se suelta y la cabina cae. PIEZA: un botón. PROMESA: "Mañana, la bajada".
-- CAP. 5 (28/12): OBLIGATORIO enseñar la bajada y que todos acaban bien en los primeros 8-10 s (dentro van Paco, la abuela con la cazuela y el conductor; el agujero de la azotea y la antena roja y blanca siguen ahí). Después, lío NUEVO en otro escenario. No repetir ascensor, caída, vuelo ni animal gigante.
+- BAJADA CUMPLIDA (28/12, 20:15, vídeo C, 20,9 s): la cabina cae, un cojín no basta y 452 cojines (uno por seguidor) la paran. Todos bien a los 6-8 s y la croqueta vuelve a la cazuela. Hilo del ascensor cerrado: ya no hace falta acabar en suspense. No repetir ascensor que cae.
+
+## Metas y promesas de seguidores (NO cambiarlas después; se cumplen en el vídeo de las 20:15 del día siguiente a alcanzarlas, dando las gracias)
+- 500: la abuela estrena ASCENSOR NUEVO dorado (muro de 500 piezas acabado).
+- 1.000: ESTADIO DE CROQUETAS con 1.000 seguidores en las gradas y una croqueta gigante.
+- 10.000: la CIUDAD DESPEGA.
+- 750, 1.500, 2.000, 3.000 y 5.000: sin promesa todavía.
+Preguntas C ya usadas (no repetir en 14 días): 28/12 "¿Cuántos seguidores paran un ascensor?" + "¿Y si llegamos a 500?" (mezcla de QUÉ PASARÍA SI y META).
+Dato del día: 452 seguidores (27/12), faltan 48.
+
+## Pendiente de cumplir
+- 29/12, 13:00 (vídeo A): EL TRUCO DE LA MONEDA, cómo saber en qué mano la esconde (prometido en la voz del A y en los textos de A y B del 28/12). Mecánica prevista: que esconda la moneda y se ponga ESE puño en la frente unos 15-20 s mientras le "lees la mente"; al bajar los dos, la mano que estuvo arriba se ve más pálida y con las venas menos marcadas. Contrastar con una fuente antes de rodarlo y decir que no sale siempre.
 
 ## Personajes y decorados añadidos
 - EL PESCADOR (cap. 2): chubasquero amarillo, barba blanca, calma total hasta que le cae algo encima.
@@ -65,6 +77,18 @@ Cada seguidor nuevo es un tablón (o la pieza que toque) para Paco. Usar SOLO la
 - EL PRIMO TARDÓN (gag 27/12): pelo naranja de punta, pecas, jersey verde. Siempre dice "cinco minutos". `mkPri()` en sueltos/20261227_cinco. También hay un pingüino con bufanda, pájaro con nido y pollitos.
 - PACO Y LA CHURRERA: el 27/12 le pide un beso, ella le tira un cubo de agua y luego le lanza un beso. El hilo sigue abierto.
 - Decorados nuevos: calle con reloj, invierno y primavera, baño, pared de calcetines, nevera (cinco); balcón con cesta de grúa al atardecer (besos); rascacielos de 30 pisos, portal, panel de botones, cabina de ascensor, ciudad desde la azotea (cap04).
+
+- LA VACA (A, 28/12): cabeza de person() con morro rosa, cuernos, cencerro y lengua `VA.len`; siempre impasible. Decorado: prado con granero, silo, valla y mesa de picnic (`20261228_vaca/a.js`). Tostadora, tostadas, cubo de agua, monigote de papel.
+- LAS 30 EX (B, 28/12): `mkEx(i)`, abuelas distintas, en tres barcos. Decorado: muelle al atardecer con faro, mar, barril con vela, cartera de fotos en acordeón (`20261228_ex/a.js`).
+- PIEZAS = SEGUIDORES (C, 28/12): `piezas(n,w,h,d)` = InstancedMesh de cojines con cara, uno por seguidor. También muro de 500 huecos, cabina dorada, estadio de 1.000 e isla-ciudad con cohetes (`20261228_ysi/b.js`).
+
+## Manual: novedades del 28/12
+- Escena por trozos: a.js (decorado) + b.js (personajes, tiempos, cámaras), unidos con `cat` en escena.js. `python3 ../base/ts.py 0 b.3 f1.2` convierte "frase + segundos" en instantes para prev.sh.
+- sfx.py tiene ahora moo, boing, splash, mel y wah.
+- Con un barril o mesa delante, subir a los personajes 0,6: si no, solo se ven cabezas.
+- En la ciudad del cap. 4 los personajes iban a y=1 y flotaban: los pies están en y=0. Dentro de la cabina, suelo = 0,18.
+- Un cartel de papel en la espalda atraviesa la bufanda: z ≤ -0,95.
+- Si la voz queda a menos de 7 dB del fondo, bajar `fx` y `mu` antes de finish().
 
 ## Manual: novedades del 27/12 (los 3 en ~30 min)
 - Continuar un capítulo en el decorado del anterior: `cap04/ballena.js` es el escena.js del cap. 3 con `renderBal(t)` (tiempos antiguos en T3) y ganchos `OV` (cara, cámara, ballena). `ciudad.js` es lo nuevo; mk.sh los une.
@@ -109,6 +133,8 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 27/12 TRUCO "Besos o bobos" (17:30, 23,6 s): año de nacimiento + años que cumple en 2026 (= 2026) × 25 − 112 = 50538, al revés BESOS; con + 158 = 50808, BOBOS. Comprobado para todos los nacidos entre 1920 y 2026. En 2027 hay que rehacer las cuentas. CTA: a quien quieras mucho o a tu cuñado.
 - Trucos anteriores (calculadora y mentalismo, del 18 al 24/12): animal, regalo, cumpleaños, edad y hermanos, aniversario, tarjetas 1-31, número de pie. Ver used_topics.md.
 
+- 28/12 A "¿Qué bebe la vaca?" (13:00, 22,5 s, inocentada, sin calculadora): di blanco diez veces, ¿qué bebe la vaca? leche (agua); di tostada diez veces, ¿qué metes en la tostadora? tostadas (pan). Paco se juega la croqueta con el cuñado y se la come la vaca. CTA: sígueme por el truco de la moneda.
+- 28/12 B "Las ex del pescador" (17:30, 24,1 s, secuela directa del teléfono): ex × 5, + 3, × 2, + nota de 0 a 9, − 6 = ex y nota (308 = 30 ex y un 8). Comprobado con 0-199 ex y notas 0-9; no depende del año. CTA: a quien jura que solo tuvo dos. Siguiente secuela de esta pareja: no antes del 31/12.
 ### Cómo se hacen (más rápido que un capítulo: ~35 min los dos)
 - `sueltos/base`: base.js (motor, `mkPaco/mkAbu/mkDri/mkPes`, `hinge(P)` = torso que se dobla por la cadera con `P.up`, `reset`, `croq`, `steamUp`, `shotOf`), subs.js, comp.js (`base2d`, `pill`, `firma`), voz.py (lee guion.json), sfx.py (efectos + `music()` + `finish()`), qa.sh (hoja a 2 fps, volumen y Whisper).
 - Copiar `sueltos/` a /home/claude/s (carpetas base y nombre), en la del vídeo `ln -sfn /home/claude/tiktok/real/v3d/node_modules node_modules`. Orden: guion.json → `python3 ../base/voz.py` → escena.js (un solo archivo) → `bash prev.sh 0 1.2 ...` → `python3 son.py` → `bash render.sh <fotogramas> salida.mp4` → `bash ../base/qa.sh salida.mp4`. Render: 6-8 min cada uno.
@@ -127,6 +153,8 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 26/12: la pupila atraviesa el párpado cerrado de la ballena: ocultarla si el ojo está cerrado.
 
 ## Métricas por tipo de vídeo
+- 28/12, 6:40. SEGUIDORES 452 (27/12, +2). TRUCO CON CALCULADORA: teléfono del pescador (38 h) 21.710 vistas, 13.775 alcance, 121 envíos (8,8 por 1.000), 330 guardados (24,0), 18,0 s de 22,4 (80 %), skip 24,0 %. Sigue creciendo. Besos o bobos (14 h, PROVISIONAL): 1.859 vistas, 0 envíos, 3 guardados, 13,3 s de 23,6 (57 %), skip 31,4 %. PISTA: la historia 3D sola no basta; el resultado de "besos" es un juego de palabras neutro, no un dato de la otra persona. Encaja con el punto 4 de la fórmula, pero falta que pase de 24 h. TRUCO SIN CALCULADORA: primera muestra el 28/12. SEGUIDORES META / QUÉ PASARÍA SI: primera muestra (mezcla) el 28/12. Formatos retirados: gag cinco minutos (18 h) 1.004 vistas, 9,7 s de 18, skip 40,1 %, 1 envío · CAP. 4 (11 h) 1.366, 8,6 s de 26,9, skip 38,1 %, 0 envíos · CAP. 3 (35 h) 1.587, 12,8 s, 0 · gag aparcar (42 h) 2.059, 11,0 s, 0.
+- CONVERSIÓN (pista): el 26/12 y el 27/12 se ganaron +1 y +2 seguidores netos con más de 20.000 vistas del teléfono. El vídeo grande no ha traído seguidores.
 - 27/12, 6:40. Seguidores 450 (26/12, +1). TELÉFONO DEL PESCADOR, con solo 14 h (PROVISIONAL): 16.072 vistas, 10.349 de alcance, 336 me gusta, 6 comentarios, 68 envíos (6,6 por 1.000), 208 guardados (20 por 1.000), 17,1 s de 22,4 (76 %), skip 24,5 %. Es el mejor reel de los últimos 7 días en vistas, envíos, guardados y skip. PISTA fuerte: calculadora + dato de la otra persona + historia. Con 34-38 h: gag táperes 1.999 vistas, 9,5 s de 18,4, skip 39,6 %, 0 envíos · croqueta imposible 1.850, 10,1 s de 24,4, 34,4 %, 0 · CAP. 2 1.885, 14,4 s de 29,5, 28,3 %, 0. Con menos de 19 h (PROVISIONAL): gag aparcar 2.049, 11,0 s de 16,8, 33,4 %, 0 · CAP. 3 1.442, 12,7 s de 28,3, 28,9 %, 0. Con más de 60 h: CAP. 1 1.787, 14,4 s, 0 · pie 4.668, 16 envíos, 33 guardados. Los capítulos no crecen (1.787, 1.885, 1.442) y ni ellos ni los gags se envían. Las vistas no se convierten en seguidores: ese es el problema a resolver.
 - 26/12, 6:40. Seguidores 449 (25/12, −1). Medidos con 34-38 h: CAP. 1 1.777 vistas, 14,5 s, skip 27,9 %, 0 envíos · truco del pie 4.589 vistas, 12,6 s, skip 38,7 %, 16 envíos (4,5 por 1.000 de alcance), 33 guardados. Con menos de 14 h (PROVISIONAL): CAP. 2 1.856 vistas, 14,5 s de 29,5, skip 28,1 %, 0 envíos · gag táperes 1.988 vistas, 9,5 s de 18,4, skip 39,4 %, 0 envíos · croqueta imposible 1.580 vistas, 10,4 s de 24,4, skip 32,3 %, 0 envíos. Pistas: los capítulos retienen (skip 28 %) pero no se envían; solo la calculadora con un resultado de la otra persona se envía (pie 16, aniversario 16, cumpleaños 27). El reto físico no se envió. Ninguno trae seguidores todavía.
 - 25/12, 16:00: seguidores 450 (24/12, +2). Metricool aún devolvía los datos de la mañana para los reels del 24/12 (<24 h, provisional): capítulo 1.745 vistas, 14,6 s, 0 envíos; truco del pie 3.729 vistas, 12,6 s, 14 envíos (4,9 por 1.000 de alcance). Pista, no regla. El gag suelto en 3D se estrena hoy: sin datos.

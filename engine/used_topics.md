@@ -446,3 +446,5 @@ vídeo mudo que 'suena' (vEAR: Fassnidge y Freeman, City University of London, C
 - 2026-12-25 (extra, solo IG, 3D): 17:45 gag LOS TÁPERES DE LA ABUELA · 22:15 truco LA CROQUETA IMPOSIBLE (talones a la pared, 30 cm, piernas rectas; Scientific American).
 
 - 2026-12-26 (solo IG, 3D): 13:00 gag APARCAR DE OÍDO (el cuñado) · 17:30 truco EL TELÉFONO DEL PESCADOR (calculadora: el móvil entero) · 20:15 cap. 3 LA ISLA (ballena).
+
+- 2026-12-28 (solo IG, 3D): 13:00 inocentada ¿QUÉ BEBE LA VACA? (blanco/tostada) · 17:30 truco LAS EX DEL PESCADOR (calculadora: ex y nota) · 20:15 ¿CUÁNTOS SEGUIDORES PARAN UN ASCENSOR? (meta 500).

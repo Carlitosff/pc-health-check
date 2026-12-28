@@ -1,0 +1,4 @@
+function mkCun(){const q=person({cloth:0xff7f9c,sleeve:0xff7f9c,skin:0xe6a878,brow:0x3a2216,pants:0xe6d3ae,shoe:0x7a4a2a});const h=q.head,H=mat(0x4a2a18,{roughness:.55});at(box(1.72,.55,1.5,H,.24),0,.82,-.08,h);at(box(1.72,.9,.4,H,.16),0,.35,-.66,h);const tu=box(1.2,.42,.6,H,.2);at(tu,.12,1.08,.5,h);tu.rotation.z=-.12;for(const x of[-1,1])at(box(.16,.5,.5,H,.07),x*.83,.32,.1,h);
+ const gf=q.gaf=new THREE.Group();at(gf,0,.86,.86,h);for(const x of[-1,1])at(box(.62,.42,.12,0x15151f,.14,{roughness:.15,metalness:.4}),x*.37,0,0,gf);at(box(.3,.08,.1,0xffc94a,.03),0,.08,0,gf);
+ const j=mat(0x24407e);const n=M(new THREE.TorusGeometry(.66,.2,10,22),j);n.rotation.x=Math.PI/2;at(n,0,2.3,0,q.g);for(const x of[-1,1]){const s=box(.3,.95,.2,j,.09);at(s,x*.2,1.85,.58,q.g);s.rotation.z=x*.22}at(box(.42,.3,.3,j,.1),0,2.2,.62,q.g);
+ const bg=M(new THREE.SphereGeometry(.68,18,14),mat(0xff7f9c));bg.scale.set(1,.8,.75);at(bg,0,1.25,.3,q.g);return q}
