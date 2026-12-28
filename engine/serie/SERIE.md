@@ -160,7 +160,8 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 25/12, 16:00: seguidores 450 (24/12, +2). Metricool aún devolvía los datos de la mañana para los reels del 24/12 (<24 h, provisional): capítulo 1.745 vistas, 14,6 s, 0 envíos; truco del pie 3.729 vistas, 12,6 s, 14 envíos (4,9 por 1.000 de alcance). Pista, no regla. El gag suelto en 3D se estrena hoy: sin datos.
 
 ## VOZ: Chatterbox castellano (28/12/2026, pedida por Carlos)
-- Voz de todos los vídeos: `VOZ="chatterbox:viva"` en `base/voz.py` (Chatterbox Multilingual es-ES, licencia MIT, locutor "dave" de Nabu Casa, CC0). Motivo: Supertonic sonaba con acento raro e iba de 4,6 a 8,1 sílabas/s según la frase.
+- VOZ DE TODOS LOS VÍDEOS DESDE EL 29/12: `VOZ="chatterbox:demo"` en `base/voz.py`: la voz de chica de la demo oficial de Chatterbox es-ES, elegida por Carlos ("se escucha mucho mejor"). No volver a "viva" (locutor "dave", CC0), que solo salió en el vídeo de la cita.
+- PENDIENTE antes de vender la cuenta o monetizar: el modelo es MIT, pero no consta la licencia de la grabación de la demo (`es_es_f1.wav`). Motivo: Supertonic sonaba con acento raro e iba de 4,6 a 8,1 sílabas/s según la frase.
 - `cb/locutar.py`: hasta 3 tomas por frase, Whisper elige y el ritmo queda a ~6,6 sílabas/s. 5-9 min por guion en esta máquina. No lanzarlo a la vez que un render (7 GB de memoria).
 - Si falla, el vídeo entero sale con Supertonic (`supertonicR:5` con `tts2/ritmo.py`) y se imprime AVISO. Hugging Face está permitido desde el 28/12.
 - Whisper escribe "Nacevija" o "mandáselo": son fallos suyos con palabras raras, los subtítulos lo aclaran.
@@ -169,3 +170,8 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 ## Vídeo extra entregado a Carlos (29/12, lo sube ÉL a mano; no programarlo ni repetirlo)
 - "La cita de la churrera" (24,8 s, `sueltos/20261229_cita`): día × 5, + 4, × 20, + hora (0-23), − 80 = día y hora (3121 = el 31 a las 21). Comprobado para todos los días y horas. Paco cena en Nochevieja con la churrera y la abuela se apunta. Cuenta como truco usado, pareja usada y decorado usado (plaza con churrería): el B del 29/12 debe llevar OTRO truco, otra pareja y otro decorado.
 - Decorado nuevo: mesa de Nochevieja con uvas, copas, gorros de fiesta y fuegos artificiales.
+
+## Vídeos extra pedidos por Carlos (29/12, los sube ÉL a mano; no programarlos ni repetir tema en 14 días)
+- TRUCO "El sueldo de Paco": sueldo × 2, + 5, × 50, + edad, − 250 = sueldo y edad (1242 = 12 croquetas y 42 años). Obra de día, cuñado, abuela.
+- "¿Y si la Tierra frenara de golpe?": 1.280 km/h a la latitud de España, avión, ola, abuela en el polo.
+- "¿Sabías que hay un animal que hace caca en cubos?": el wombat; Paco hace ladrillos con ellos.

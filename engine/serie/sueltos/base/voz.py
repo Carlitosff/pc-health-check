@@ -3,7 +3,7 @@ sys.path[:0]=["/home/claude/tts2","/home/claude/tiktok"]
 import voice as VO, ritmo as R
 from scipy.io import wavfile
 # 28/12: ritmo constante con ritmo.say (5 tomas por frase, Whisper elige). VOZ es lo único que hay que tocar para cambiar de voz.
-VOZ="chatterbox:viva"  # castellano (Chatterbox es-ES, locutor CC0). Otra lectura, más seria: "chatterbox:calma". Respaldo: "supertonicR:5". Más alternativas castellanas: "piper:es_ES-davefx-medium:0", "piper:es_ES-sharvard-medium:0"
+VOZ="chatterbox:demo"  # voz de chica de la demo oficial de Chatterbox es-ES, elegida por Carlos el 29/12. Locutor CC0: "chatterbox:viva". Respaldo: "supertonicR:5". Más alternativas castellanas: "piper:es_ES-davefx-medium:0", "piper:es_ES-sharvard-medium:0"
 def main(voz=VOZ,wav="voz.wav",tlj="tl.json"):
     L=json.load(open("guion.json"));sr=VO.VSR;t=.08;TL={};out=[];inf=[]
     cb={}

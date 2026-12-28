@@ -5,7 +5,7 @@ sys.path[:0] = ["/home/claude/cb", "/home/claude/tts2"]
 import numpy as np, torch, cbx, ritmo as R
 import supertonic_tts as S
 
-TAKES, EXAG, CFG, TEMP, GAP = 3, .6, .5, .7, .42
+TAKES, EXAG, CFG, TEMP, GAP = 3, .5, .5, .8, .42  # los ajustes de la demo oficial, que es la que le gustó a Carlos
 
 
 def tidy(a, sr):
@@ -24,7 +24,7 @@ def take(m, text, seed):
 def main(guion, out, ref="viva"):
     m = cbx.load(f"/home/claude/cb/conds_{ref}.pt"); sr = m.sr; res = {}; info = []; t0 = time.time()
     for k, s, _ in json.load(open(guion)):
-        txt = S.normalize(s); best = None
+        txt = S.normalize(s).replace("wombat", "uómbat"); best = None
         for n in range(TAKES if time.time() - t0 < 330 else 1):  # tope de tiempo: que no pase de ~8 min
             a = tidy(take(m, txt, 100 * n + 7), sr); r = R.rate(a, sr, txt); h, tx = R.heard(a, sr, txt)
             dev = abs(np.log(R.TARGET / r)); sc = (1 - h) * 2 + max(0, dev - .12)
