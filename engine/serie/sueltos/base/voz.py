@@ -10,8 +10,9 @@ def main(voz=VOZ,wav="voz.wav",tlj="tl.json"):
     if voz.startswith("chatterbox:"):  # el guion entero con la misma voz: si falla, TODO el vídeo va con el respaldo (nunca mezclar dos voces)
         try:
             if not os.path.exists("/home/claude/cb/ok"):raise RuntimeError("Chatterbox no está instalado")
-            subprocess.run(["/home/claude/cb/venv/bin/python","/home/claude/cb/locutar.py","guion.json","/tmp/cb.npz",voz.split(":")[1]],check=True,timeout=1500,stderr=subprocess.DEVNULL)
-            z=np.load("/tmp/cb.npz");cb={k:(z["k_"+k],int(z["sr"]),[]) for k,_,_ in L};inf+=[tuple(q) for q in json.loads(str(z["info"]))]
+            npz=os.environ.get("CB_NPZ","/tmp/cb.npz")  # CB_NPZ=voz.npz: monta con tomas ya hechas (base/une.py), sin volver a generar
+            if "CB_NPZ" not in os.environ:subprocess.run(["/home/claude/cb/venv/bin/python","/home/claude/cb/locutar.py","guion.json","/tmp/cb.npz",voz.split(":")[1]],check=True,timeout=1500,stderr=subprocess.DEVNULL)
+            z=np.load(npz);cb={k:(z["k_"+k],int(z["sr"]),[]) for k,_,_ in L};inf+=[tuple(q) for q in json.loads(str(z["info"]))]
         except Exception as e:
             print("AVISO: Chatterbox falló, vídeo con la voz de respaldo Supertonic:",repr(e)[:300]);VO.FALLBACK_USED.append("CHATTERBOX");cb={};inf=[];voz="supertonicR:5"
     for k,s,p in L:

@@ -95,6 +95,9 @@ Dato: 466 seguidores (28/12, +14 en un día).
 - Lanzar las tres voces en cola con un solo script (8 min cada una). Las hojas de prueba (prev.sh) sí se pueden hacer a la vez; el render no.
 - El instalador de Chatterbox puede quedarse parado 2 min por el límite de descargas de Hugging Face (429): espera solo, no hay que tocarlo.
 - Primer plano de manos delante de personajes: bajar las manos a y=1 y subir a los personajes ,75, o las mangas tapan las caras.
+- Cambiar una frase sin repetir el guion entero: guardar /tmp/cb.npz al acabar cada voz, mini guion con `cb/locutar.py mini.json mini.npz demo`, `python3 ../base/une.py cbA.npz mini.npz voz.npz j=j` y `CB_NPZ=voz.npz python3 ../base/voz.py`. Voces: 8 min por guion; render: 5-8 min por vídeo.
+- "Friega", "Eiffel" y "os subís" las entiende mal Whisper en la mezcla aunque solas suenen bien (0,9-1,0). "Mándaselo a quien nunca friega" se entendió tras quitar el estruendo de encima.
+- Gente que vuela hacia la cámara cruza el objetivo y mancha un fotograma suelto: mirar la hoja a 2 fps y hacer que entren siempre por detrás.
 - Un golpe o ruido encima de la palabra clave hace que no se entienda: colocarlo justo después de la frase.
 
 ## Manual: novedades del 28/12
