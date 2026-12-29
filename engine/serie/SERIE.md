@@ -1,9 +1,9 @@
 # SERIE "PACO Y LA CIUDAD" — biblia y manual (desde 24/12/2026)
 Carlos validó el capítulo 1 el 24/12. Desde el 26/12 (orden de Carlos del 25/12) son 3 VÍDEOS AL DÍA, mínimo 2, todos en este estilo 3D:
-REPARTO DESDE EL 28/12 (orden de Carlos del 27/12; anula gag + truco + capítulo):
-- 13:00 A: truco SIN calculadora (15-22 s). CTA hablado: seguir por el truco de mañana.
+REPARTO DESDE EL 29/12 (órdenes de Carlos del 27 y 29/12; anula gag + truco + capítulo):
+- 13:00 A: "¿SABÍAS QUE...?" (15-24 s): dato real y raro, o truco sin calculadora que abra con "¿Sabías que puedes saber...?". Dos fuentes. CTA hablado: mandárselo a alguien concreto o seguir.
 - 17:30 B: truco estrella de calculadora con historia (18-24 s). CTA hablado: mandárselo a alguien concreto.
-- 20:15 C: vídeo de seguidores "¿Y si...?" (15-25 s) con Paco, la abuela y la ciudad. Los líos de Paco se integran aquí; ya no hay capítulo aparte.
+- 20:15 C: vídeo de seguidores, la primera frase SIEMPRE "¿Y si...?" (15-25 s; alternar META, CIUDAD y CURIOSIDAD REAL) con Paco, la abuela y la ciudad. Los líos de Paco se integran aquí; ya no hay capítulo aparte.
 No se le envían los vídeos a Carlos: solo un resumen breve.
 
 ## Qué es
@@ -62,8 +62,11 @@ Cada seguidor nuevo es un tablón (o la pieza que toque) para Paco. Usar SOLO la
 Preguntas C ya usadas (no repetir en 14 días): 28/12 "¿Cuántos seguidores paran un ascensor?" + "¿Y si llegamos a 500?" (mezcla de QUÉ PASARÍA SI y META).
 Dato del día: 452 seguidores (27/12), faltan 48.
 
+- 29/12 "¿Y si os subís todos, uno encima de otro?" (CIUDAD): 466 seguidores, faltan 34 para 500. No añade promesa nueva; en el texto se recuerda la de 500.
+Dato: 466 seguidores (28/12, +14 en un día).
+
 ## Pendiente de cumplir
-- 29/12, 13:00 (vídeo A): EL TRUCO DE LA MONEDA, cómo saber en qué mano la esconde (prometido en la voz del A y en los textos de A y B del 28/12). Mecánica prevista: que esconda la moneda y se ponga ESE puño en la frente unos 15-20 s mientras le "lees la mente"; al bajar los dos, la mano que estuvo arriba se ve más pálida y con las venas menos marcadas. Contrastar con una fuente antes de rodarlo y decir que no sale siempre.
+- Nada. El truco de la moneda (prometido el 28/12) se cumplió el 29/12 a las 13:00. Al llegar a 500, el C del día siguiente estrena el ascensor dorado.
 
 ## Personajes y decorados añadidos
 - EL PESCADOR (cap. 2): chubasquero amarillo, barba blanca, calma total hasta que le cae algo encima.
@@ -81,6 +84,18 @@ Dato del día: 452 seguidores (27/12), faltan 48.
 - LA VACA (A, 28/12): cabeza de person() con morro rosa, cuernos, cencerro y lengua `VA.len`; siempre impasible. Decorado: prado con granero, silo, valla y mesa de picnic (`20261228_vaca/a.js`). Tostadora, tostadas, cubo de agua, monigote de papel.
 - LAS 30 EX (B, 28/12): `mkEx(i)`, abuelas distintas, en tres barcos. Decorado: muelle al atardecer con faro, mar, barril con vela, cartera de fotos en acordeón (`20261228_ex/a.js`).
 - PIEZAS = SEGUIDORES (C, 28/12): `piezas(n,w,h,d)` = InstancedMesh de cojines con cara, uno por seguidor. También muro de 500 huecos, cabina dorada, estadio de 1.000 e isla-ciudad con cohetes (`20261228_ysi/b.js`).
+
+- LA TÍA LOLI (B, 29/12): madre del primo tardón, rulos, bata rosa, brazos cruzados. `mkLoli()` en `20261229_madre`. El primo tiene 43 años y va de fiesta (corbata en la cabeza, americana de lentejuelas). También un gallo, 7 copas, cama infantil, sillón con lámpara y salón de madrugada con árbol.
+- COCINA CON MONTAÑA DE PLATOS (A, 29/12): `pila()` y `pilas()` en `20261229_moneda`; fregadero con espuma, turbante y bola de cristal, puños gigantes (`puno()` en base/ext.js), gotas de sangre con cara.
+- TORRE DE SEGUIDORES (C, 29/12): 466 personas en InstancedMesh, `pon(i,x,y,z,ry,rz)`; plaza con rascacielos, dos torres de hierro, nubes, avión del conductor, cazuela con globos (`20261229_torre`).
+
+## Manual: novedades del 29/12
+- `base/ext.js` (va detrás de base.js en mk.sh): `aim(P,i,x,y,z)` lleva la mano a un punto y estira el brazo; usar `rst(P)` en vez de `reset`. También `cielo`, `letr`, `puno`, `polvo`.
+- `python3 ../base/tl0.py` crea un tl.json aproximado para montar y ver la escena mientras se genera la voz. Los tres vídeos se escribieron así.
+- Lanzar las tres voces en cola con un solo script (8 min cada una). Las hojas de prueba (prev.sh) sí se pueden hacer a la vez; el render no.
+- El instalador de Chatterbox puede quedarse parado 2 min por el límite de descargas de Hugging Face (429): espera solo, no hay que tocarlo.
+- Primer plano de manos delante de personajes: bajar las manos a y=1 y subir a los personajes ,75, o las mangas tapan las caras.
+- Un golpe o ruido encima de la palabra clave hace que no se entienda: colocarlo justo después de la frase.
 
 ## Manual: novedades del 28/12
 - Escena por trozos: a.js (decorado) + b.js (personajes, tiempos, cámaras), unidos con `cat` en escena.js. `python3 ../base/ts.py 0 b.3 f1.2` convierte "frase + segundos" en instantes para prev.sh.
@@ -135,6 +150,9 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 
 - 28/12 A "¿Qué bebe la vaca?" (13:00, 22,5 s, inocentada, sin calculadora): di blanco diez veces, ¿qué bebe la vaca? leche (agua); di tostada diez veces, ¿qué metes en la tostadora? tostadas (pan). Paco se juega la croqueta con el cuñado y se la come la vaca. CTA: sígueme por el truco de la moneda.
 - 28/12 B "Las ex del pescador" (17:30, 24,1 s, secuela directa del teléfono): ex × 5, + 3, × 2, + nota de 0 a 9, − 6 = ex y nota (308 = 30 ex y un 8). Comprobado con 0-199 ex y notas 0-9; no depende del año. CTA: a quien jura que solo tuvo dos. Siguiente secuela de esta pareja: no antes del 31/12.
+- 29/12 A "¿Sabías que puedes saber en qué mano esconde la moneda?" (13:00): quien pierda friega. Puño en la frente 30 s; la mano más pálida suele tener la moneda. Fuentes: Bill Nye, "Go with the flow" (mano levantada 60 s = más pálida) y Peabody Kids, "Which Hand? Coin Trick" (30 s junto a la cabeza; a veces falla). CTA: a quien nunca friega.
+- 29/12 B "¿A qué hora llegaste anoche?" (17:30): hora × 4, + 3, × 25, + copas, − 75 = hora y copas (607 = las 6 y 7 copas). Comprobado para horas 0-23 y copas 0-99; no depende del año. CTA: a quien jura que llegó pronto.
+- 29/12 C "¿Y si os subís todos, uno encima de otro?" (20:15): 466 × 1,40 m de hombro = 652 m, casi dos torres Eiffel (330 m, toureiffel.paris). Faltan 34; a Paco le pica la nariz y estornuda.
 ### Cómo se hacen (más rápido que un capítulo: ~35 min los dos)
 - `sueltos/base`: base.js (motor, `mkPaco/mkAbu/mkDri/mkPes`, `hinge(P)` = torso que se dobla por la cadera con `P.up`, `reset`, `croq`, `steamUp`, `shotOf`), subs.js, comp.js (`base2d`, `pill`, `firma`), voz.py (lee guion.json), sfx.py (efectos + `music()` + `finish()`), qa.sh (hoja a 2 fps, volumen y Whisper).
 - Copiar `sueltos/` a /home/claude/s (carpetas base y nombre), en la del vídeo `ln -sfn /home/claude/tiktok/real/v3d/node_modules node_modules`. Orden: guion.json → `python3 ../base/voz.py` → escena.js (un solo archivo) → `bash prev.sh 0 1.2 ...` → `python3 son.py` → `bash render.sh <fotogramas> salida.mp4` → `bash ../base/qa.sh salida.mp4`. Render: 6-8 min cada uno.
@@ -153,6 +171,13 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 26/12: la pupila atraviesa el párpado cerrado de la ballena: ocultarla si el ojo está cerrado.
 
 ## Métricas por tipo de vídeo
+- 29/12, 6:40. SEGUIDORES 466 (28/12, +14: el mejor día desde el +21 del 20/12). Pista, no prueba: es el primer día con el vídeo C de seguidores. Todo lo del 28/12 tiene menos de 24 h (PROVISIONAL).
+  · TRUCO CON CALCULADORA: teléfono (62 h) 22.206 vistas, 14.089 alcance, 127 envíos (9,0 por 1.000), 337 guardados (23,9), 18,0 s, skip 24,3 % (ya casi no crece) · besos o bobos (38 h) 1.881, 0 envíos, 3 guardados, 13,3 s de 23,6, skip 31,6 % → el resultado neutro NO funciona (pista reforzada) · ex del pescador (13 h) 2.997, 5 envíos (2,5), 14 guardados (7,0), 16,5 s de 24,1 (69 %), skip 28,8 %.
+  · Mediana de los 5 últimos con más de 24 h (cumpleaños/aniversario/pie/teléfono/besos): sigue por encima de 2.000 vistas y de 3 envíos por 1.000. No se cambia la mecánica.
+  · TRUCO SIN CALCULADORA: vaca (18 h) 1.534 vistas, 0 envíos, 12,0 s de 22,5, skip 32,9 %.
+  · ¿Y SI...? META/CIUDAD: 452 cojines (11 h) 1.721 vistas, 43 me gusta (3,2 % del alcance), 8 comentarios, 0 envíos, 12,0 s de 20,9 (57 %), skip 27,1 %. Muy por encima de los 160-470 de los antiguos vídeos de seguidores.
+  · Extras de madrugada: sin medir hasta las 24 h.
+- VOZ: Supertonic hasta el 28/12; Chatterbox demo desde el 29/12 (primeras muestras hoy).
 - 28/12, 6:40. SEGUIDORES 452 (27/12, +2). TRUCO CON CALCULADORA: teléfono del pescador (38 h) 21.710 vistas, 13.775 alcance, 121 envíos (8,8 por 1.000), 330 guardados (24,0), 18,0 s de 22,4 (80 %), skip 24,0 %. Sigue creciendo. Besos o bobos (14 h, PROVISIONAL): 1.859 vistas, 0 envíos, 3 guardados, 13,3 s de 23,6 (57 %), skip 31,4 %. PISTA: la historia 3D sola no basta; el resultado de "besos" es un juego de palabras neutro, no un dato de la otra persona. Encaja con el punto 4 de la fórmula, pero falta que pase de 24 h. TRUCO SIN CALCULADORA: primera muestra el 28/12. SEGUIDORES META / QUÉ PASARÍA SI: primera muestra (mezcla) el 28/12. Formatos retirados: gag cinco minutos (18 h) 1.004 vistas, 9,7 s de 18, skip 40,1 %, 1 envío · CAP. 4 (11 h) 1.366, 8,6 s de 26,9, skip 38,1 %, 0 envíos · CAP. 3 (35 h) 1.587, 12,8 s, 0 · gag aparcar (42 h) 2.059, 11,0 s, 0.
 - CONVERSIÓN (pista): el 26/12 y el 27/12 se ganaron +1 y +2 seguidores netos con más de 20.000 vistas del teléfono. El vídeo grande no ha traído seguidores.
 - 27/12, 6:40. Seguidores 450 (26/12, +1). TELÉFONO DEL PESCADOR, con solo 14 h (PROVISIONAL): 16.072 vistas, 10.349 de alcance, 336 me gusta, 6 comentarios, 68 envíos (6,6 por 1.000), 208 guardados (20 por 1.000), 17,1 s de 22,4 (76 %), skip 24,5 %. Es el mejor reel de los últimos 7 días en vistas, envíos, guardados y skip. PISTA fuerte: calculadora + dato de la otra persona + historia. Con 34-38 h: gag táperes 1.999 vistas, 9,5 s de 18,4, skip 39,6 %, 0 envíos · croqueta imposible 1.850, 10,1 s de 24,4, 34,4 %, 0 · CAP. 2 1.885, 14,4 s de 29,5, 28,3 %, 0. Con menos de 19 h (PROVISIONAL): gag aparcar 2.049, 11,0 s de 16,8, 33,4 %, 0 · CAP. 3 1.442, 12,7 s de 28,3, 28,9 %, 0. Con más de 60 h: CAP. 1 1.787, 14,4 s, 0 · pie 4.668, 16 envíos, 33 guardados. Los capítulos no crecen (1.787, 1.885, 1.442) y ni ellos ni los gags se envían. Las vistas no se convierten en seguidores: ese es el problema a resolver.
