@@ -67,8 +67,12 @@ Dato: 466 seguidores (28/12, +14 en un día).
 - 30/12 "¿Y si la gravedad se apagara cinco segundos?" (CURIOSIDAD REAL, primera muestra propia): sin promesa nueva; el texto recuerda que faltan 35 para 500. Cerca de este tema: la Tierra que frena (extra del 29/12). No repetir gravedad ni giro de la Tierra hasta el 13/01.
 Dato: 465 seguidores (29/12, −1), faltan 35. Siguiente C: META o CIUDAD (los tipos con cifra tocan el 31/12).
 
+- 31/12 "¿Y si coméis las uvas todos juntos?" (CIUDAD, con corte real 462 → 500): sin promesa nueva. "Te guardo tus uvas" = los 38 cuencos dorados con hueco que se ven en la plaza; al llegar a 500 conviene enseñarlos llenos en el vídeo del ascensor dorado.
+Dato: 462 seguidores (30/12, −3), faltan 38. No repetir uvas ni campanadas hasta el año que viene. Siguiente C: CURIOSIDAD REAL o META.
+
 ## Pendiente de cumplir
-- 31/12: el texto del B del 30/12 dice "mañana hay otro" truco de calculadora, y el C del 30/12 dice "cada día pasa algo peor" (basta con el ¿Y si...? diario).
+- Nada con fecha. El B del 31/12 dice "sígueme para el próximo truco" (sin día).
+- DESDE EL 1/1/2027: rehacer las cuentas de los trucos que dependan del año (besos/bobos, pie, edad).
 - El truco de la moneda (prometido el 28/12) se cumplió el 29/12 a las 13:00. Al llegar a 500, el C del día siguiente estrena el ascensor dorado.
 
 ## Personajes y decorados añadidos
@@ -95,6 +99,18 @@ Dato: 465 seguidores (29/12, −1), faltan 35. Siguiente C: META o CIUDAD (los t
 - NUTRIAS (A, 30/12): `mkNut(color,{s})` = person() con pelo, hocico, bigotes, barriga y cola; `tum(q,x,z,t)` tumba a cualquiera boca arriba flotando (cabeza al fondo, cámara alta). También mar turquesa con costa, mar de amanecer, algas `kelp()`, flotador flamenco y ojos cerrados de verdad (`eye:0` dibuja el arco). `20261230_nutrias`.
 - LA SUEGRA DEL CUÑADO (B, 30/12): `mkSue()`, cardado lila, perlas y cuello de pelo. EL JARRÓN CON CARA: `mkJa()`, un diente, ojos desiguales, lazo; el regalo que nadie quiere (puede volver). Decorado: jardín nevado con casa amarilla, mesa y muñeco de nieve. Los siete dueños anteriores en fila (`FILA`). `20261230_suegra`.
 - PLAZA DE CASAS DE TRES PISOS (C, 30/12): escala 1 m = 2,3 unidades, regla de 10 m, fuente, autobús 24 volando, comba, toldo de churros, patito, palomas y reloj de cuenta atrás `reloj(t)`. `20261230_gravedad`.
+
+- DANESES (A, 31/12): `mkDan(i)`, tres rubios con jersey de rombos y gorro de fiesta; casa danesa con sofá rojo, banderines y ventana con casas de colores. EDIFICIO EN SECCIÓN de 5 pisos (`BL`, suelo k a y=-8k, `TAP` = trozo de suelo que se rompe, `yP(t)` = caída de Paco): reutilizable para cualquier cosa que atraviese casas. Bañera con espuma, discoteca del cuñado, tarta 2027, flotador de pato. `20261231_salto`.
+- SÚPER CON CINTA DE CAJA (B, 31/12): estanterías instanciadas, cinta que se mueve, uvas/botellas/pescado, LA CAJERA DEL CHICLE `mkCaj()` (pelo morado, cascos, globo de chicle `q.bub`), teléfono rojo antiguo `TEL` con auricular `AUR`, corazones `COR`, pensamiento `PEN`. `20261231_llamame`.
+- PLAZA DEL RELOJ (C, 31/12): torre con campana, 500 sitios (`PX`, `HUE` = huecos vacíos, `GEN` = seguidores), gente instanciada con MOFLETES (`pon(...,ch)`), `mof/hin` = mofletes de los protagonistas, 5.544 uvas de verdad en InstancedMesh, Luna con cráteres y Tierra con textura. `20261231_uvas`.
+
+## Manual: novedades del 31/12
+- `base/pj.js` (nuevo, va en mk.sh detrás de ext.js): mkCun, mkChu, mkLoli, mkPri, mkSue, `chubas(F)` (gorro del pescador), `sudor/suda`. Ya no hace falta copiar personajes entre vídeos.
+- Generar la voz en una subcarpeta `voz/` deja libre el tl.json aproximado para ensayar: los 3 vídeos se escribieron y revisaron mientras sonaba la voz. Después, mini guion con alternativas + une.py.
+- La voz demo falla con "Esta abuela" (suena "esta buena"), "va a saltar" y "no se atreve a dar el suyo". Funcionan: "Carmen quiere...", "Así que la abuela salta...", "Mándaselo a quien nunca da el primer paso".
+- 5.500 esferas instanciadas (8x6) doblan el render: 11-12 min frente a 4-5. Lanzar ese vídeo el último y no esperar con un solo comando de 10 min.
+- Mirar hacia arriba desde el suelo: cam.up = (0,0,1) y personajes tumbados boca abajo (rotation.x = 1,57) asomados al agujero.
+- Al poner algo en la mano cerca de la cámara, bajarlo a la altura de la boca: a la altura de la cara tapa un ojo.
 
 ## Manual: novedades del 30/12
 - Mirar en voz.log lo que ENTIENDE Whisper en los pasos del truco, no solo la nota: "Y todo por cinco" sonaba "y dos por cinco" (0,94, sin aviso) y habría estropeado el truco.
@@ -174,6 +190,9 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 30/12 A "¿Sabías que hay nutrias que duermen de la mano?" (13:00, 20,6 s): fuentes Discover Magazine (pasa, pero es raro en libertad; también se enrollan en algas), NOAA Ocean Today y ZME Science (bolsillo de piel bajo el brazo con comida y piedra favorita). Paco suelta a la churrera por una croqueta y despierta de la mano del pescador. CTA: a quien nunca soltarías.
 - 30/12 B "¿Cuánto costó el regalo?" (17:30, 23,3 s): euros × 2, + 1, × 5, + veces que ya lo habían regalado (0-9), − 5 = euros y veces (57 = 5 euros y 7 veces). Comprobado para 0-9.999 euros y 0-9 veces; no depende del año. La suegra y el cuñado. CTA: a quien regala lo que le regalan.
 - 30/12 C "¿Y si la gravedad se apagara cinco segundos?" (20:15, 20,1 s): quieto, ~25 cm en 5 s por el giro de la Tierra (½·ω²·R·cos²(lat)·t², a 40°); con un salto de 20 cm se sale a 2 m/s = 10 m. Principio (se sale en tangente, sin acelerar): Physics Van, Univ. de Illinois. La cuenta es propia. CTA: seguir.
+- 31/12 A "¿Sabías que en Dinamarca entran en el año saltando?" (13:00, 23,0 s): se suben al sofá o a una silla y saltan a las doce; da buena suerte. Fuentes: VisitDenmark ("Jumping off the sofa or a chair at the stroke of midnight to bring good luck"), CPH Post (la idea es estar en el aire al cambiar el año), VisitCopenhagen, University Post. Descartado lo de romper platos en la puerta del vecino: solo lo daba una fuente periodística y no queda claro si se sigue haciendo. Paco salta desde un armario y atraviesa 4 pisos. CTA: a quien salte contigo esta noche.
+- 31/12 B "Llámame" (17:30, 23,1 s, secuela directa del teléfono, MECÁNICA NUEVA: el resultado es siempre TU dato, piense lo que piense el otro): n + mitad de tu móvil, × 2, − n, − n = tu móvil. Impares: mitad del anterior y + 1 al final. Comprobado con 200.000 móviles de 6 y 7 y números 0-9.999; nunca pasa de 9 cifras (cabe en iPhone antiguos). En pantalla 111222333 → 222444666, que no existe en España. No depende del año. CTA: a quien nunca da el primer paso. Siguiente secuela de esta pareja: no antes del 4/1.
+- 31/12 C "¿Y si coméis las uvas todos juntos?" (20:15, 22,4 s): 462 × 12 = 5.544 uvas; mofletes, el cuñado con uvas en la nariz, explosión y Paco en la Luna. Corte: faltan 38 para 500. CTA: seguir.
 ### Cómo se hacen (más rápido que un capítulo: ~35 min los dos)
 - `sueltos/base`: base.js (motor, `mkPaco/mkAbu/mkDri/mkPes`, `hinge(P)` = torso que se dobla por la cadera con `P.up`, `reset`, `croq`, `steamUp`, `shotOf`), subs.js, comp.js (`base2d`, `pill`, `firma`), voz.py (lee guion.json), sfx.py (efectos + `music()` + `finish()`), qa.sh (hoja a 2 fps, volumen y Whisper).
 - Copiar `sueltos/` a /home/claude/s (carpetas base y nombre), en la del vídeo `ln -sfn /home/claude/tiktok/real/v3d/node_modules node_modules`. Orden: guion.json → `python3 ../base/voz.py` → escena.js (un solo archivo) → `bash prev.sh 0 1.2 ...` → `python3 son.py` → `bash render.sh <fotogramas> salida.mp4` → `bash ../base/qa.sh salida.mp4`. Render: 6-8 min cada uno.
@@ -192,6 +211,13 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 26/12: la pupila atraviesa el párpado cerrado de la ballena: ocultarla si el ojo está cerrado.
 
 ## Métricas por tipo de vídeo
+- 31/12, 6:40. SEGUIDORES 462 (30/12, −3; pico de 466 el 28/12). Del 23 al 30/12: +14, 2 al día. Para 10.000 el 15/01 harían falta ~636 al día: no se va a llegar.
+  · AVISO GORDO: dos de los tres vídeos del 30/12 se han quedado parados en ~200 vistas (nutrias 213 con 18 h, gravedad 225 con 11 h; la suegra sí llegó a 1.970). Desde que es todo 3D no había pasado. Pistas sin probar: 6 vídeos el 29/12 (3 extras de madrugada) cansan a la cuenta, o el arranque de los dos es más flojo (skip 43,6 % y 40,5 %, los peores de la semana junto a los gags). Si vuelve a pasar con 3 al día y sin extras, mirar el gancho, no la cantidad.
+  · BALANCE 24-30/12 (3D) FRENTE A 10-23/12 (68 reels, mediana 1.274 vistas, 3,5 envíos y 2,6 guardados por 1.000 de alcance, 11,3 s, skip 40,0 %). Solo reels con más de 24 h, medianas:
+    truco de calculadora 3D (6): 2.086 vistas, 6,9 envíos y 16,7 guardados por 1.000, 14,4 s, skip 31,6 %. SIN el teléfono: 1.885 vistas; casi todo lo pone un solo vídeo · los 3 trucos de calculadora planos de antes: 3.251 vistas, 6,1 y 7,5, 15,0 s, skip 41,5 %.
+    "¿Sabías que...?" (2): 1.910, 3,1 y 1,0, 12,9 s, skip 28,1 % · "¿Y si...?" (3: ascensor 1.742, Tierra 1.690, torre 1.397): 0 envíos en los tres, 11-12,5 s, skip 27-38 % · capítulos (4) 1.707, 0 envíos · gags (3) 2.004, 0,3 envíos, skip 39,7 % · seguidores antiguos (14) 300 vistas.
+    CONCLUSIÓN: el 3D sube el suelo (de ~1.270 a ~1.700-2.000 vistas) y arregla el gancho (skip 40 → 30 %), pero no hace que se envíe ni que sigan. Solo la calculadora con un dato útil se envía y se guarda.
+  · REGLA DEL B: los 5 últimos con más de 24 h, contando extras, dan 1.885 vistas y 2,1 envíos por 1.000 (por debajo del corte); sin extras, 3.092 y 4,8. Mecánica cambiada el 31/12 (tu dato sale siempre). La madre, ya con 38 h: 2.288 vistas, 5,8 envíos y 4,5 guardados por 1.000, 15,5 s. La suegra (14 h, PROVISIONAL) 1.970, 0,7 y 0.
 - 30/12, 6:40. SEGUIDORES 465 (29/12, −1 con 6 vídeos publicados ese día). Del 23 al 29/12: +17, unos 3 al día. Hacen falta ~596 al día para 10.000 el 15/01.
   · TRUCO CON CALCULADORA, más de 24 h: teléfono (86 h) 22.450 vistas, 9,1 envíos y 23,8 guardados por 1.000, 17,8 s · ex del pescador (38 h) 3.080, 2,4 y 6,3, 16,4 s de 24,1, skip 29,4 % · besos (62 h) 1.882, 0 y 2,1 · extras de Carlos publicados de noche: cita (31 h) 1.816, 2,1 y 2,8; sueldo (30 h) 1.680, 0 y 0. Menos de 24 h (PROVISIONAL): la madre (14 h) 2.246, 5,9 y 4,6, 15,6 s.
   · AVISO DE LA REGLA: contando los extras, los 5 últimos con más de 24 h dan 1.882 vistas y 2,1 envíos por 1.000 de mediana: por debajo de 2.000 y de 3. Sin los extras (pie, teléfono, besos, ex) sigue por encima. DECISIÓN: el B del 30/12 ya estaba hecho con la mecánica de siempre; EL B DEL 31/12 CAMBIA DE MECÁNICA (no otra suma de 5 pasos que devuelve dos números). Ideas: predicción escrita antes en un papel dentro de la escena, o un resultado que se USA de verdad como el teléfono. Volver a medir "la madre" y "la suegra" con más de 24 h.
