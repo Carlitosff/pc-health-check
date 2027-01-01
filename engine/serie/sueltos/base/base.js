@@ -30,7 +30,8 @@ function person(o){const G=new THREE.Group(),P={g:G};const h=P.head=new THREE.Gr
 // Paco: casco amarillo, bigote, chaleco
 function mkPaco(){const paco=person({cloth:0x1f8a94,sleeve:0xf4efe6,pants:0x1c5f78,glove:0xffb52e});paco.by=.47;paco.bk=.03;
 {const h=paco.head,Y=mat(0xffc42e,{roughness:.35});const d=M(new THREE.SphereGeometry(.98,28,14,0,6.3,0,1.57),Y);d.scale.set(1,.86,.95);at(d,0,.6,0,h);const br=M(new THREE.CylinderGeometry(1.1,1.14,.12,28),Y);at(br,0,.62,.12,h);br.scale.z=1.05;at(box(.3,.16,1.5,0xffa81e,.07),0,1.36,0,h);at(box(.5,.34,.08,0xffffff,.05),0,.95,.86,h).rotation.x=-.35;
- for(const x of[-1,1]){const m=box(.5,.2,.2,0x4a2c1a,.09);at(m,x*.23,-.27,.76,h);m.rotation.z=x*-.22}
+ // 1/1/2027: promesa del vídeo del bigote: Paco no se afeita en todo 2027 y le crece un poco cada día (x1 el 1 de enero, x2,1 el 31 de diciembre)
+ const BIG=1+1.1*cl((Date.now()-Date.UTC(2027,0,1))/31536e6);for(const x of[-1,1]){const m=box(.5*BIG,.2,.2,0x4a2c1a,.09);at(m,x*.23*BIG,-.27-.05*(BIG-1),.76,h);m.rotation.z=x*-.22*BIG;(paco.big=paco.big||[]).push(m)}
  for(const x of[-1,1])at(box(.22,1.52,1.05,0xffe04a,.05,{emissive:0x8a7000,emissiveIntensity:.5}),x*.42,1.61,0,paco.g);at(box(1.6,.2,1.05,0xffe04a,.05,{emissive:0x8a7000,emissiveIntensity:.5}),0,1.25,0,paco.g);
  const sc=M(new THREE.TorusGeometry(.62,.2,10,20),mat(0xd6313d));sc.rotation.x=Math.PI/2;sc.scale.z=.9;at(sc,0,2.3,0,paco.g)}
  return paco}

@@ -70,8 +70,13 @@ Dato: 465 seguidores (29/12, −1), faltan 35. Siguiente C: META o CIUDAD (los t
 - 31/12 "¿Y si coméis las uvas todos juntos?" (CIUDAD, con corte real 462 → 500): sin promesa nueva. "Te guardo tus uvas" = los 38 cuencos dorados con hueco que se ven en la plaza; al llegar a 500 conviene enseñarlos llenos en el vídeo del ascensor dorado.
 Dato: 462 seguidores (30/12, −3), faltan 38. No repetir uvas ni campanadas hasta el año que viene. Siguiente C: CURIOSIDAD REAL o META.
 
+- 1/1 "¿Y si Paco no se corta el bigote en un año?" (CURIOSIDAD REAL). PROMESA NUEVA Y VIVA TODO 2027: el bigote de Paco crece un poco en cada vídeo hasta el 31/12. Lo hace solo `mkPaco()` en base/base.js según la fecha (`BIG`, de x1 a x2,1); no quitarlo ni cortárselo sin contarlo. Conviene recordarlo de vez en cuando (p. ej. cada mes, con la regla).
+Dato: 460 seguidores (31/12, −2), faltan 40. No repetir bigote/pelo como tema hasta el 15/01. Siguiente C: META o CIUDAD.
+- IDEA GUARDADA para después del 13/01 (es gravedad): "¿Y si cavaras un túnel hasta el otro lado del mundo?" (desde España se sale cerca de Nueva Zelanda; contrastar los 38-42 min de caída).
+
 ## Pendiente de cumplir
-- Nada con fecha. El B del 31/12 dice "sígueme para el próximo truco" (sin día).
+- El bigote de Paco crece todo 2027 (prometido el 1/1, lo hace base.js solo).
+- Nada más con fecha.
 - DESDE EL 1/1/2027: rehacer las cuentas de los trucos que dependan del año (besos/bobos, pie, edad).
 - El truco de la moneda (prometido el 28/12) se cumplió el 29/12 a las 13:00. Al llegar a 500, el C del día siguiente estrena el ascensor dorado.
 
@@ -103,6 +108,17 @@ Dato: 462 seguidores (30/12, −3), faltan 38. No repetir uvas ni campanadas has
 - DANESES (A, 31/12): `mkDan(i)`, tres rubios con jersey de rombos y gorro de fiesta; casa danesa con sofá rojo, banderines y ventana con casas de colores. EDIFICIO EN SECCIÓN de 5 pisos (`BL`, suelo k a y=-8k, `TAP` = trozo de suelo que se rompe, `yP(t)` = caída de Paco): reutilizable para cualquier cosa que atraviese casas. Bañera con espuma, discoteca del cuñado, tarta 2027, flotador de pato. `20261231_salto`.
 - SÚPER CON CINTA DE CAJA (B, 31/12): estanterías instanciadas, cinta que se mueve, uvas/botellas/pescado, LA CAJERA DEL CHICLE `mkCaj()` (pelo morado, cascos, globo de chicle `q.bub`), teléfono rojo antiguo `TEL` con auricular `AUR`, corazones `COR`, pensamiento `PEN`. `20261231_llamame`.
 - PLAZA DEL RELOJ (C, 31/12): torre con campana, 500 sitios (`PX`, `HUE` = huecos vacíos, `GEN` = seguidores), gente instanciada con MOFLETES (`pon(...,ch)`), `mof/hin` = mofletes de los protagonistas, 5.544 uvas de verdad en InstancedMesh, Luna con cráteres y Tierra con textura. `20261231_uvas`.
+
+- COCINA CON ESTANTE, DORMITORIO DE TECHO BAJO Y PARED DE MEDIR (A, 1/1): `alto(P,k)` estira o encoge el cuerpo sin deformar la cabeza (k 0,5-2,7); `ventana()` día/noche y `noche(n)`; sacos con la hora; columna vertebral `COL`; tupé aplastable `TUP`. `20270101_altura`.
+- BAR DE CHURROS POR DENTRO (B, 1/1): barra, botellas, mesa de cuadros, cuenta de papel que se desenrolla `papel()`, lista `lista()`, torres de platos `PIL`, cartera con polillas. `20270101_cuenta`.
+- BIGOTE GIGANTE (C, 1/1): `big(f,w)` = 2 x 64 bloques a lo largo de cualquier curva (`curva([...])`), vale para mangueras, cuerdas o tentáculos. Baño con espejo y calendario `mes(i)`, azotea con tendedero, barranco, autobús 24 pequeño `BUS`, ciudad nevada desde el aire. `20270101_bigote`.
+
+## Manual: novedades del 1/1/2027
+- render.sh NO vuelve a unir la escena: después de tocar escena.js, `bash mk.sh` antes de renderizar.
+- La instalación de la voz tardó ~6 min por los archivos pequeños de Hugging Face. Las tres voces, 17 min; un mini guion con 11 frases alternativas, 7-8 min. Las tres escenas se escribieron mientras tanto.
+- La voz demo falla con "se afeita", "Luego, de día", "va aplastando" y "lo ves crecer"; se entienden bien "no se corta el bigote", "a lo largo del día te vas encogiendo", "resta el número que pensaste" y "Sígueme y verás cómo le crece".
+- Etiquetas en los bordes de un plano cerrado: se cortan al acercarse la cámara. Mirar también el ÚLTIMO fotograma del plano.
+- Arreglar un trozo: `node film.mjs v 60 145 px.mp4` y concat con trim (1 min en vez de 5).
 
 ## Manual: novedades del 31/12
 - `base/pj.js` (nuevo, va en mk.sh detrás de ext.js): mkCun, mkChu, mkLoli, mkPri, mkSue, `chubas(F)` (gorro del pescador), `sudor/suda`. Ya no hace falta copiar personajes entre vídeos.
@@ -193,6 +209,9 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 31/12 A "¿Sabías que en Dinamarca entran en el año saltando?" (13:00, 23,0 s): se suben al sofá o a una silla y saltan a las doce; da buena suerte. Fuentes: VisitDenmark ("Jumping off the sofa or a chair at the stroke of midnight to bring good luck"), CPH Post (la idea es estar en el aire al cambiar el año), VisitCopenhagen, University Post. Descartado lo de romper platos en la puerta del vecino: solo lo daba una fuente periodística y no queda claro si se sigue haciendo. Paco salta desde un armario y atraviesa 4 pisos. CTA: a quien salte contigo esta noche.
 - 31/12 B "Llámame" (17:30, 23,1 s, secuela directa del teléfono, MECÁNICA NUEVA: el resultado es siempre TU dato, piense lo que piense el otro): n + mitad de tu móvil, × 2, − n, − n = tu móvil. Impares: mitad del anterior y + 1 al final. Comprobado con 200.000 móviles de 6 y 7 y números 0-9.999; nunca pasa de 9 cifras (cabe en iPhone antiguos). En pantalla 111222333 → 222444666, que no existe en España. No depende del año. CTA: a quien nunca da el primer paso. Siguiente secuela de esta pareja: no antes del 4/1.
 - 31/12 C "¿Y si coméis las uvas todos juntos?" (20:15, 22,4 s): 462 × 12 = 5.544 uvas; mofletes, el cuñado con uvas en la nariz, explosión y Paco en la Luna. Corte: faltan 38 para 500. CTA: seguir.
+- 1/1 A "¿Sabías que por la mañana eres más alto?" (13:00, 19,8 s): ~1,5 cm, los discos de la columna pierden agua con el peso. Fuentes: ScienceBlog (resume un estudio de resonancia de RSNA 2003: ~17 mm; 90 adultos en Ghana: 1,6 cm de media; más de la mitad en la primera hora) y NZ Herald / New Scientist (hasta 15 mm, medido ya en 1724). Paco llega a las croquetas solo recién levantado; Carmen ha crecido más. CTA: a quien dice que mide uno ochenta.
+- 1/1 B "Que pague el cuñado" (17:30, 21,8 s, MECÁNICA NUEVA: resultado FORZADO + lista escrita antes): n × 2, + 18, ÷ 2, − n = siempre 9; el 9 de la lista es la víctima. Comprobado de 0 a 10.000; no depende del año. CTA: a quien nunca paga la cuenta.
+- 1/1 C "¿Y si Paco no se corta el bigote en un año?" (20:15, 21,5 s): 0,3-0,5 mm al día, unos 15 cm al año. Fuentes: Healthline ("How Long Does It Take to Grow a Beard?") y Biology Insights. CTA: seguir para ver cómo le crece.
 ### Cómo se hacen (más rápido que un capítulo: ~35 min los dos)
 - `sueltos/base`: base.js (motor, `mkPaco/mkAbu/mkDri/mkPes`, `hinge(P)` = torso que se dobla por la cadera con `P.up`, `reset`, `croq`, `steamUp`, `shotOf`), subs.js, comp.js (`base2d`, `pill`, `firma`), voz.py (lee guion.json), sfx.py (efectos + `music()` + `finish()`), qa.sh (hoja a 2 fps, volumen y Whisper).
 - Copiar `sueltos/` a /home/claude/s (carpetas base y nombre), en la del vídeo `ln -sfn /home/claude/tiktok/real/v3d/node_modules node_modules`. Orden: guion.json → `python3 ../base/voz.py` → escena.js (un solo archivo) → `bash prev.sh 0 1.2 ...` → `python3 son.py` → `bash render.sh <fotogramas> salida.mp4` → `bash ../base/qa.sh salida.mp4`. Render: 6-8 min cada uno.
@@ -211,6 +230,13 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 26/12: la pupila atraviesa el párpado cerrado de la ballena: ocultarla si el ojo está cerrado.
 
 ## Métricas por tipo de vídeo
+- 1/1/2027, 6:40. SEGUIDORES 460 (31/12, −2). Del 23 al 31/12: +12, 1,3 al día. Para 10.000 el 15/01 harían falta ~636 al día.
+  · SEGUNDO DÍA CON VÍDEOS PARADOS EN ~200 VISTAS: Dinamarca 195 (18 h), nutrias 233 (42 h), gravedad 277 (35 h). El 31/12 fueron 3 vídeos sin extras: se descarta la cantidad como única causa. Los tres parados tienen skip 37-43 %; los que pasan de 1.800 del mismo formato, 28 %. PISTA: es el gancho. Pero la suegra (31 %) y "llámame" (39 %, 1.578) sí salieron, así que no basta para explicarlo.
+  · TRUCO CON CALCULADORA, más de 24 h: la madre (62 h) 2.292 vistas, 5,7 envíos y 4,5 guardados por 1.000, 15,4 s · la suegra (38 h) 1.981, 0,7 y 0, 14,7 s. Los 5 últimos: con extras 1.981 vistas y 2,1 envíos; sin extras (suegra, madre, ex, besos, teléfono) 2.292 y 2,4. POR DEBAJO DEL CORTE DE ENVÍOS: formato quemándose. "Llámame" (mecánica nueva, 14 h, PROVISIONAL) 1.578, 0,9 y 3,4, skip 39,3 %: tampoco arranca. El 1/1 se cambia otra vez la mecánica (resultado forzado + lista). Si tampoco se envía, el B deja de ser "calculadora con pasos" todos los días.
+  · LA FÓRMULA NO SE CONFIRMA: 7 trucos después del teléfono, ninguno pasa de 3.100 vistas.
+  · "¿SABÍAS QUE...?" (más de 24 h): wombat 1.985, 5,1 envíos · moneda 1.834, 0,7 · nutrias 233, 0. Mediana 1.834 y 0,7.
+  · "¿Y SI...?" (más de 24 h): ascensor 1.743 (META) · Tierra 1.692 y gravedad 277 (CURIOSIDAD REAL) · torre 1.398 (CIUDAD): 0 envíos en todos. Mediana 1.545. Uvas (CIUDAD, 11 h, PROVISIONAL) 657, 10,5 s, skip 28,2 %.
+  · POR VOZ: Supertonic (ascensor, ex, vaca) 1.547-3.093; Chatterbox 195-2.292. Los parados son todos de Chatterbox, pero también lo son la madre y la suegra: sin conclusión.
 - 31/12, 6:40. SEGUIDORES 462 (30/12, −3; pico de 466 el 28/12). Del 23 al 30/12: +14, 2 al día. Para 10.000 el 15/01 harían falta ~636 al día: no se va a llegar.
   · AVISO GORDO: dos de los tres vídeos del 30/12 se han quedado parados en ~200 vistas (nutrias 213 con 18 h, gravedad 225 con 11 h; la suegra sí llegó a 1.970). Desde que es todo 3D no había pasado. Pistas sin probar: 6 vídeos el 29/12 (3 extras de madrugada) cansan a la cuenta, o el arranque de los dos es más flojo (skip 43,6 % y 40,5 %, los peores de la semana junto a los gags). Si vuelve a pasar con 3 al día y sin extras, mirar el gancho, no la cantidad.
   · BALANCE 24-30/12 (3D) FRENTE A 10-23/12 (68 reels, mediana 1.274 vistas, 3,5 envíos y 2,6 guardados por 1.000 de alcance, 11,3 s, skip 40,0 %). Solo reels con más de 24 h, medianas:
