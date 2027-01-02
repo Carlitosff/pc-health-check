@@ -72,6 +72,8 @@ Dato: 462 seguidores (30/12, −3), faltan 38. No repetir uvas ni campanadas has
 
 - 1/1 "¿Y si Paco no se corta el bigote en un año?" (CURIOSIDAD REAL). PROMESA NUEVA Y VIVA TODO 2027: el bigote de Paco crece un poco en cada vídeo hasta el 31/12. Lo hace solo `mkPaco()` en base/base.js según la fecha (`BIG`, de x1 a x2,1); no quitarlo ni cortárselo sin contarlo. Conviene recordarlo de vez en cuando (p. ej. cada mes, con la regla).
 Dato: 460 seguidores (31/12, −2), faltan 40. No repetir bigote/pelo como tema hasta el 15/01. Siguiente C: META o CIUDAD.
+- 2/1 "¿Y si empujáis todos la casa de la abuela?" (CIUDAD): la casa llega a la playa mirando al revés. PROMESA AÑADIDA A LA DE 500: entre todos se gira la casa y Carmen ve el mar. Al llegar a 500, el C del día siguiente enseña las dos cosas: casa girada + ascensor dorado (y los 38 cuencos llenos).
+Dato: 461 seguidores (1/1, +1), faltan 39. No repetir mover/empujar edificios hasta el 16/01. Siguiente C: CURIOSIDAD REAL (sin gravedad ni giro de la Tierra hasta el 13/01) o META.
 - IDEA GUARDADA para después del 13/01 (es gravedad): "¿Y si cavaras un túnel hasta el otro lado del mundo?" (desde España se sale cerca de Nueva Zelanda; contrastar los 38-42 min de caída).
 
 ## Pendiente de cumplir
@@ -112,6 +114,17 @@ Dato: 460 seguidores (31/12, −2), faltan 40. No repetir bigote/pelo como tema 
 - COCINA CON ESTANTE, DORMITORIO DE TECHO BAJO Y PARED DE MEDIR (A, 1/1): `alto(P,k)` estira o encoge el cuerpo sin deformar la cabeza (k 0,5-2,7); `ventana()` día/noche y `noche(n)`; sacos con la hora; columna vertebral `COL`; tupé aplastable `TUP`. `20270101_altura`.
 - BAR DE CHURROS POR DENTRO (B, 1/1): barra, botellas, mesa de cuadros, cuenta de papel que se desenrolla `papel()`, lista `lista()`, torres de platos `PIL`, cartera con polillas. `20270101_cuenta`.
 - BIGOTE GIGANTE (C, 1/1): `big(f,w)` = 2 x 64 bloques a lo largo de cualquier curva (`curva([...])`), vale para mangueras, cuerdas o tentáculos. Baño con espejo y calendario `mes(i)`, azotea con tendedero, barranco, autobús 24 pequeño `BUS`, ciudad nevada desde el aire. `20270101_bigote`.
+
+- CAMELLO (A, 2/1): `ca({x,y,z,ry,n,hy,hx,hz,b,h,e,t})` posa todo el animal (cuello, cabeza en ángulo de mundo, barriga, jorobas que se caen); mira a -x y su cabeza es la de person() con morro, así que `fq()` le pone cualquier cara. Grifo `GR`, bloque de grasa, piscina hinchable que se vacía `AG`, bañera `BA`, desierto, jardín y salón de Reyes de noche. `20270102_camello`.
+- COMEDOR DE REYES (B, 2/1): roscón `ros(s)`, haba con cara `HAB(s)`, coronas `corona(P,y,s)`, venda `VEN`, lupa, carteles con número `NU`, `fila()` = seis personajes en dos alturas. `20270102_haba`.
+- CASA DE CARMEN ENTERA (C, 2/1): `HO` con balcón a y=7,1, calle que pasa `calle(x)`, autobús 24 grande, puesto de churros, caracol, catalejo, playa. Gente instanciada que EMPUJA y camina: `pon(i,x,y,z,giro,inclinación,brazos,paso)`; 500 sitios en anillos `AN` con 39 huecos `HUE`. `20270102_casa`.
+
+## Manual: novedades del 2/1/2027
+- Las tres voces, 6 min cada una; el mini guion con 8 alternativas, 7 min. Renders: 5-7 min. Las tres escenas se escribieron y revisaron mientras tanto.
+- Primera ronda de cámaras: casi todo se corta por los lados. A 9:16 con fov 52, media anchura = 0,27 x distancia. Calcularlo antes.
+- La voz demo pronuncia mal "haba" (Whisper oye "aval" o "agua") y "con mucha sed". Funcionan "Y si tiene sed, puede beber..." y "no sale ni una gota". Evitar "haba" en la primera frase.
+- El ruido de arrastre continuo tapaba la voz aunque la media diera 11,7 dB: ruido de fondo continuo ≤ ,12 y se remezcla sin volver a renderizar (`-c:v copy`).
+- `voz.py | head` corta el proceso (BrokenPipe) después de guardar: no pasa nada, pero mejor mandar la salida a un log.
 
 ## Manual: novedades del 1/1/2027
 - render.sh NO vuelve a unir la escena: después de tocar escena.js, `bash mk.sh` antes de renderizar.
@@ -212,6 +225,9 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 1/1 A "¿Sabías que por la mañana eres más alto?" (13:00, 19,8 s): ~1,5 cm, los discos de la columna pierden agua con el peso. Fuentes: ScienceBlog (resume un estudio de resonancia de RSNA 2003: ~17 mm; 90 adultos en Ghana: 1,6 cm de media; más de la mitad en la primera hora) y NZ Herald / New Scientist (hasta 15 mm, medido ya en 1724). Paco llega a las croquetas solo recién levantado; Carmen ha crecido más. CTA: a quien dice que mide uno ochenta.
 - 1/1 B "Que pague el cuñado" (17:30, 21,8 s, MECÁNICA NUEVA: resultado FORZADO + lista escrita antes): n × 2, + 18, ÷ 2, − n = siempre 9; el 9 de la lista es la víctima. Comprobado de 0 a 10.000; no depende del año. CTA: a quien nunca paga la cuenta.
 - 1/1 C "¿Y si Paco no se corta el bigote en un año?" (20:15, 21,5 s): 0,3-0,5 mm al día, unos 15 cm al año. Fuentes: Healthline ("How Long Does It Take to Grow a Beard?") y Biology Insights. CTA: seguir para ver cómo le crece.
+- 2/1 A "¿Sabías que la joroba del camello no lleva agua?" (13:00, 24,4 s): grasa, hasta 36 kg (80 libras); con hambre se queda floja y cae; 100 l en un cuarto de hora. Fuentes: National Geographic (80 libras de grasa; 30 galones en 13 minutos), Biblioteca del Congreso de EE. UU. (se pone floja y se cae; hasta 20 galones de una vez), Live Science. CTA: a quien les deja un vaso de agua a los camellos.
+- 2/1 B "¿Quién tiene el haba?" (17:30, 24,2 s, MECÁNICA NUEVA: juego de grupo que encuentra un objeto escondido, solo 3 cuentas): número de persona × 20, + 2 si mano izquierda o + 4 si derecha, ÷ 2 = persona y mano (41 = el 4, izquierda). Comprobado de 1 a 200 personas; no depende del año. Lo de que pague quien encuentra el haba: Euronews. CTA: a quien se la traga por no pagar.
+- 2/1 C "¿Y si empujáis todos la casa de la abuela?" (20:15, 22,7 s): 20, 200 y 400 empujando, la casa acaba en la playa al revés; 461 reales y 39 huecos. En el texto, las iglesias movidas sobre raíles en Bucarest (RFE/RL). CTA: seguir.
 ### Cómo se hacen (más rápido que un capítulo: ~35 min los dos)
 - `sueltos/base`: base.js (motor, `mkPaco/mkAbu/mkDri/mkPes`, `hinge(P)` = torso que se dobla por la cadera con `P.up`, `reset`, `croq`, `steamUp`, `shotOf`), subs.js, comp.js (`base2d`, `pill`, `firma`), voz.py (lee guion.json), sfx.py (efectos + `music()` + `finish()`), qa.sh (hoja a 2 fps, volumen y Whisper).
 - Copiar `sueltos/` a /home/claude/s (carpetas base y nombre), en la del vídeo `ln -sfn /home/claude/tiktok/real/v3d/node_modules node_modules`. Orden: guion.json → `python3 ../base/voz.py` → escena.js (un solo archivo) → `bash prev.sh 0 1.2 ...` → `python3 son.py` → `bash render.sh <fotogramas> salida.mp4` → `bash ../base/qa.sh salida.mp4`. Render: 6-8 min cada uno.
@@ -230,6 +246,14 @@ Referencia, reels del 10 al 23/12: 68 reels, tiempo medio 11,6 s, skip 41,4 %, 3
 - 26/12: la pupila atraviesa el párpado cerrado de la ballena: ocultarla si el ojo está cerrado.
 
 ## Métricas por tipo de vídeo
+- 2/1/2027, 6:40. SEGUIDORES 461 (1/1, +1). Del 23/12 al 1/1: +13, 1,4 al día. Para 10.000 el 15/01 harían falta ~734 al día: no se va a llegar.
+  · SE ACABA EL PARÓN DE ~200 VISTAS: los tres del 1/1 pasan de 1.300 con menos de 19 h. Siguen parados Dinamarca 249, nutrias 237 y gravedad 279. Causa sin aclarar.
+  · TRUCO CON CALCULADORA, más de 24 h: llámame (37 h) 1.765 vistas, 0,8 envíos y 3,0 guardados por 1.000, 12,8 s, skip 40,0 % · suegra 1.983, 0,7 y 0 · madre 2.296, 5,7 y 4,5 · ex 3.094, 2,4 y 6,2 · besos 1.886, 0 y 2,0. Mediana de los 5: 1.983 vistas y 0,8 envíos: POR DEBAJO DE LOS DOS CORTES. Cuenta (14 h, PROVISIONAL) 1.832, 0,8 y 2,3, skip 40,9 %. Cambiar la mecánica dos veces no ha arreglado el envío. El 2/1 se prueba un juego de grupo para una fecha concreta (Reyes).
+  · LA FÓRMULA SIGUE SIN CONFIRMARSE: 9 trucos después del teléfono (22.716 vistas), ninguno pasa de 3.100.
+  · "¿SABÍAS QUE...?", más de 24 h (4): wombat 1.987 y 5,1 envíos · moneda 1.834 y 0,7 · nutrias 237 y 0 · Dinamarca 249 y 0. Mediana 1.042 y 0,4. Altura (18 h, PROVISIONAL) 1.350, 0, skip 43,6 %. Con 5 muestras (3/1), comparar con los B y aplicar la regla de reparto.
+  · "¿Y SI...?", más de 24 h (5): META ascensor 1.743 · CIUDAD torre 1.400, uvas 1.320 · CURIOSIDAD REAL Tierra 1.692, gravedad 279. Mediana 1.400, 0 envíos en todos. Ningún tipo gana con claridad. Bigote (11 h, PROVISIONAL) 1.777, 10,9 s, skip 26,8 %: el mejor arranque de los C.
+  · PISTA DE SKIP: por debajo del 30 % están ascensor, wombat, moneda, uvas, bigote y ex; por encima del 40 %, llámame, cuenta, altura, nutrias y Dinamarca. Lo que retiene enseña algo físico y raro en el primer fotograma; lo que falla abre con gente de pie.
+  · POR VOZ: todos los de los 4 últimos días son Chatterbox demo (237-2.296). Sin comparación limpia con Supertonic.
 - 1/1/2027, 6:40. SEGUIDORES 460 (31/12, −2). Del 23 al 31/12: +12, 1,3 al día. Para 10.000 el 15/01 harían falta ~636 al día.
   · SEGUNDO DÍA CON VÍDEOS PARADOS EN ~200 VISTAS: Dinamarca 195 (18 h), nutrias 233 (42 h), gravedad 277 (35 h). El 31/12 fueron 3 vídeos sin extras: se descarta la cantidad como única causa. Los tres parados tienen skip 37-43 %; los que pasan de 1.800 del mismo formato, 28 %. PISTA: es el gancho. Pero la suegra (31 %) y "llámame" (39 %, 1.578) sí salieron, así que no basta para explicarlo.
   · TRUCO CON CALCULADORA, más de 24 h: la madre (62 h) 2.292 vistas, 5,7 envíos y 4,5 guardados por 1.000, 15,4 s · la suegra (38 h) 1.981, 0,7 y 0, 14,7 s. Los 5 últimos: con extras 1.981 vistas y 2,1 envíos; sin extras (suegra, madre, ex, besos, teléfono) 2.292 y 2,4. POR DEBAJO DEL CORTE DE ENVÍOS: formato quemándose. "Llámame" (mecánica nueva, 14 h, PROVISIONAL) 1.578, 0,9 y 3,4, skip 39,3 %: tampoco arranca. El 1/1 se cambia otra vez la mecánica (resultado forzado + lista). Si tampoco se envía, el B deja de ser "calculadora con pasos" todos los días.
